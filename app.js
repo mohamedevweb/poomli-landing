@@ -231,17 +231,91 @@
   let rail = sets.find(set => !set.hidden);
   let ageIndex = sets.indexOf(rail), toolsTravel = 0, toolsOffset = 0, toolsFrame;
 
-  function selectAge(index) {
-    if (ageIndex === index) return;
-    closeTools();
-    ageIndex = index;
-    rail = sets[index];
-    ages.forEach((age, i) => {
-      age.setAttribute('aria-pressed', i === index);
-      sets[i].hidden = i !== index;
+  const timeline = tools.querySelector('.life');
+  let lastStop = -1;
+  let transition;
+
+  // Préparer les photos à l’approche de la section, après les médias de la hero.
+  const preparePhotos = new IntersectionObserver(([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    for (const photo of tools.querySelectorAll('.tool-card img')) photo.loading = 'eager';
+  }, {rootMargin:'700px 0px'});
+  preparePhotos.observe(tools);
+
+  function alignMarker() {
+    const active = ages[ageIndex];
+    const target = mobile.matches ? active.querySelector('span') : active;
+    const rect = target.getBoundingClientRect();
+    const box = timeline.getBoundingClientRect();
+    timeline.style.setProperty('--marker-x', (rect.left - box.left) + 'px');
+    timeline.style.setProperty('--marker-y', (rect.top - box.top) + 'px');
+    timeline.style.setProperty('--marker-w', rect.width + 'px');
+    timeline.style.setProperty('--marker-h', rect.height + 'px');
+    timeline.classList.add('has-marker');
+  }
+
+  function endTransition() {
+    if (!transition) return;
+    clearTimeout(transition.timeout);
+    transition.previous.classList.remove('leaving');
+    transition.fade?.cancel();
+    transition = null;
+  }
+
+  // L'ancienne rangée reste en surimpression le temps de décoder les photos visibles.
+  function revealAge(previous, current, direction) {
+    const change = {previous};
+    transition = change;
+    const reveal = () => {
+      if (change !== transition || change.fade) return;
+      clearTimeout(change.timeout);
+      change.fade = previous.animate([{opacity:1},{opacity:0}], {duration:380,easing:'ease-in-out',fill:'forwards'});
+      change.fade.onfinish = () => { if (transition === change) endTransition(); };
+      current.style.setProperty('--entry-y', direction * 13 + 'px');
+      current.classList.add('arriving');
+    };
+    const bounds = current.getBoundingClientRect();
+    const photos = [...current.querySelectorAll('img')].filter(photo => {
+      const rect = photo.getBoundingClientRect();
+      return rect.right > bounds.left && rect.left < bounds.right;
     });
-    rail.scrollLeft = 0;
-    if (!reduced.matches) rail.animate([{opacity:.55,translate:'0 8px'},{opacity:1,translate:'0 0'}],{duration:280});
+    change.timeout = setTimeout(reveal, 450);
+    Promise.allSettled(photos.map(photo => photo.decode())).then(reveal);
+  }
+
+  function selectAge(index, progress = 0) {
+    const changed = index !== ageIndex;
+    const previous = rail;
+    const direction = Math.sign(index - ageIndex);
+    const animate = changed && !reduced.matches;
+    if (changed) {
+      endTransition();
+      closeTools();
+      previous.classList.remove('arriving');
+      previous.classList.toggle('leaving', animate);
+      ageIndex = index;
+      rail = sets[index];
+      ages.forEach((age, i) => {
+        age.setAttribute('aria-pressed', i === index);
+        sets[i].hidden = i !== index;
+        sets[i].inert = i !== index;
+      });
+      alignMarker();
+    }
+
+    // Viser chaque position une seule fois pour ne pas relancer le glissement à chaque pixel.
+    const max = rail.scrollWidth - rail.clientWidth;
+    const step = rail.firstElementChild.getBoundingClientRect().width + parseFloat(getComputedStyle(rail).columnGap);
+    const stops = Math.ceil(Math.max(0, max - 1) / step);
+    const stop = Math.round(progress * stops);
+    if (!changed && stop === lastStop) return;
+    lastStop = stop;
+    rail.scrollTo({
+      left: Math.min(max, stop * step),
+      behavior: changed || reduced.matches ? 'instant' : 'smooth'
+    });
+    if (animate) revealAge(previous, rail, direction);
   }
   function syncTools() {
     toolsFrame = null;
@@ -250,12 +324,14 @@
     if ((raw < 0 && ageIndex === 0) || (raw > 1 && ageIndex === ages.length - 1)) return;
     const position = Math.min(ages.length - .0001, Math.max(0, raw * ages.length));
     const index = Math.floor(position);
-    selectAge(index);
     // Une courte pause avant et après le parcours des cartes de chaque étape.
     const progress = Math.max(0, Math.min(1, ((position-index)-.15)/.7));
-    rail.scrollLeft = progress * Math.max(0, rail.scrollWidth-rail.clientWidth);
+    selectAge(index, progress);
   }
   function setupTools() {
+    if (reduced.matches) endTransition();
+    alignMarker();
+    lastStop = -1;
     const room = innerHeight - toolsStage.offsetHeight;
     const pin = room >= 16 && !reduced.matches;
     toolsOffset = Math.max(8, Math.floor(room/2));
@@ -301,8 +377,8 @@
     });
   });
   ages.forEach((button,i) => button.addEventListener('click', () => {
+    lastStop = -1;
     selectAge(i);
-    rail.scrollLeft = 0;
     if (!toolsTravel) return;
     const top = toolsPath.getBoundingClientRect().top + scrollY - toolsOffset + (i+.08)*toolsTravel/ages.length;
     window.scrollTo({top,behavior:'instant'});
@@ -314,7 +390,7 @@
     if (!toolsFrame && toolsTravel) toolsFrame = requestAnimationFrame(syncTools);
   }, {passive:true});
   reduced.addEventListener('change', setupTools);
-  selectAge(0);
+  document.fonts.ready.then(alignMarker);
   setupTools();
 
   const tarifs = document.querySelector('#tarifs');
@@ -481,13 +557,12 @@
   const section = document.querySelector('#avis-google');
   const wall = section.querySelector('.review-wall');
   const dialog = document.querySelector('#review-detail');
-  const toggle = section.querySelector('.review-toggle');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const rows = [...wall.children].map((track, i) => ({
     track, cards: [...track.children], direction: i ? 1 : -1,
     offset: 0, target: null, step: 0, drag: null, hover: false
   }));
-  let paused = false, inView = false, frame, lastTime;
+  let inView = false, frame, lastTime;
   const wrap = (value, size) => ((value % size) + size) % size;
 
   function draw(row) {
@@ -521,7 +596,7 @@
   }
 
   function autoplay(row) {
-    return !paused && !reduce.matches && !row.hover && !row.drag &&
+    return !reduce.matches && !row.hover && !row.drag &&
       !dialog.open && !row.track.matches(':focus-visible, :has(:focus-visible)');
   }
   function schedule() {
@@ -573,7 +648,6 @@
       }
     });
     track.addEventListener('focusout', () => requestAnimationFrame(schedule));
-    track.addEventListener('pointerenter', e => { row.hover = e.pointerType === 'mouse'; });
     track.addEventListener('pointerleave', () => { row.hover = false; schedule(); });
     track.addEventListener('pointerdown', e => {
       if (!e.isPrimary || e.button !== 0 || e.target.closest('button')) return;
@@ -582,6 +656,7 @@
       track.setPointerCapture(e.pointerId);
     });
     track.addEventListener('pointermove', e => {
+      if (e.pointerType === 'mouse') row.hover = true;
       if (!row.drag || !e.isPrimary) return;
       row.offset = row.drag.start + e.clientX - row.drag.x;
       draw(row);
@@ -598,14 +673,6 @@
     });
   }
 
-  section.querySelector('.review-prev').onclick = () => rows.forEach(row => move(row, -1));
-  section.querySelector('.review-next').onclick = () => rows.forEach(row => move(row, 1));
-  toggle.onclick = () => {
-    paused = !paused;
-    toggle.classList.toggle('paused', paused);
-    toggle.setAttribute('aria-label', (paused ? 'Reprendre' : 'Suspendre') + ' le défilement des avis');
-    schedule();
-  };
   wall.addEventListener('click', e => {
     const card = e.target.closest('.review-more')?.closest('article');
     if (!card) return;
@@ -619,9 +686,7 @@
   dialog.addEventListener('close', schedule);
 
   wall.classList.add('ready');
-  section.querySelector('.review-actions').hidden = false;
-  toggle.hidden = reduce.matches;
-  reduce.addEventListener('change', () => { toggle.hidden = reduce.matches; schedule(); });
+  reduce.addEventListener('change', schedule);
   document.addEventListener('visibilitychange', schedule);
   new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; schedule(); }).observe(wall);
   new ResizeObserver(measure).observe(wall);

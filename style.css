@@ -519,12 +519,8 @@ h1{font-size:clamp(62px,6.4vw,112px);margin:22px 0 20px;line-height:1.04;letter-
 .review-author{margin-top:auto;border-top:1px solid #ede5d6;padding-top:20px;width:100%;display:flex;align-items:center;gap:12px;color:#716653;font-size:13px;line-height:1.45}
 .review-avatar{display:grid;place-items:center;flex:none;width:44px;height:44px;font-size:19px;font-weight:650;color:#60411b;background:var(--avatar);border-radius:50%}
 .review-author strong{display:block;color:var(--ink);font-weight:700;font-size:15px;margin-bottom:2px}
-.review-actions:not([hidden]){display:flex;justify-content:center;align-items:center;gap:10px;margin-top:28px}
-.review-actions button:not([hidden]),.review-full button{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid #d5c7ac;background:#fffcf4}
-.review-actions button:hover,.review-full button:hover{background:var(--yellow);border-color:var(--yellow)}
-.review-actions :is(i,svg){width:19px;height:19px}
-.review-prev i{transform:rotate(180deg)}
-.review-toggle:not(.paused) path:last-child,.review-toggle.paused path:first-child{display:none}
+.review-full button{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid #d5c7ac;background:#fffcf4}
+.review-full button:hover{background:var(--yellow);border-color:var(--yellow)}
 #review-detail{color:var(--ink);background:#fffdf8;width:min(535px,92vw);max-height:85dvh;overflow-y:auto;border-radius:24px}
 .review-full{padding:36px}
 .review-full button{position:absolute;right:16px;top:16px;font-size:26px}
@@ -541,7 +537,6 @@ h1{font-size:clamp(62px,6.4vw,112px);margin:22px 0 20px;line-height:1.04;letter-
  .review-card blockquote,.review-more{font-size:15px;line-height:1.48}
  .review-author{font-size:12px;gap:10px;padding-top:14px}
  .review-avatar{width:40px;height:40px;font-size:17px}
- .review-actions:not([hidden]){margin-top:20px}
  .review-full{padding:30px 22px}
  .review-full h3{font-size:21px}
 }
@@ -758,7 +753,7 @@ h1{font-size:clamp(62px,6.4vw,112px);margin:22px 0 20px;line-height:1.04;letter-
 .life button:not([aria-pressed=true]):hover{background:var(--cream)}
 .life button[aria-pressed=true]{background:var(--yellow);border-color:var(--yellow)}
 .life svg{width:20px;height:20px}
-.tool-sets>div:not([hidden]){
+.tool-sets>div:is(:not([hidden]),.leaving){
  display:flex;gap:var(--gutter);overflow-x:auto;scrollbar-width:none;
  scroll-snap-type:x mandatory;overscroll-behavior-x:contain;
 }
@@ -819,7 +814,7 @@ h1{font-size:clamp(62px,6.4vw,112px);margin:22px 0 20px;line-height:1.04;letter-
  #outils h2 span{display:table;margin:auto}
  #outils h2 svg{top:.14em;left:105%;width:.55em}
  .tool-sets{margin-right:-4.5vw}
- .tool-sets>div:not([hidden]){padding-right:4.5vw}
+ .tool-sets>div:is(:not([hidden]),.leaving){padding-right:4.5vw}
  .life{display:grid;grid-template-columns:repeat(4,1fr);margin:0 -4px 21px;gap:0;position:relative}
  .life::before{content:"";position:absolute;inset:23px 12.5% auto;height:1px;background:#ddcfb3}
  .life button{
@@ -861,6 +856,28 @@ h1{font-size:clamp(62px,6.4vw,112px);margin:22px 0 20px;line-height:1.04;letter-
  .tool-card img,.tool-card::after,.tool-plus,.life button,.life button span{transition:none}
  .tool-card:hover img{transform:none}
 }
+
+/* Le repère suit le bouton actif, ou son pictogramme sur petit écran. */
+.life.has-marker{position:relative;isolation:isolate}
+.life.has-marker::before{z-index:-2}
+.life.has-marker::after{
+ content:"";position:absolute;inset:0 auto auto 0;z-index:-1;pointer-events:none;
+ width:var(--marker-w);height:var(--marker-h);border-radius:var(--pill);background:var(--yellow);
+ transform:translate(var(--marker-x),var(--marker-y));
+ transition:transform .42s cubic-bezier(.22,.75,.22,1),width .38s cubic-bezier(.22,.75,.22,1)
+}
+.life.has-marker button[aria-pressed=true],.life.has-marker button[aria-pressed=true] span{background:transparent;border-color:transparent}
+.tool-sets{position:relative;isolation:isolate}
+.tool-sets>div.leaving{position:absolute;inset:0;pointer-events:none;z-index:1}
+@media(prefers-reduced-motion:no-preference){
+ .leaving :is(.tool-text,.tool-topic){animation:tool-out .17s ease-out both}
+ .arriving .tool-card img{animation:tool-photo .72s cubic-bezier(.2,.7,.25,1) both}
+ .arriving :is(.tool-text,.tool-topic){animation:tool-in .4s .14s cubic-bezier(.2,.75,.2,1) backwards}
+}
+@keyframes tool-out{to{opacity:0}}
+@keyframes tool-photo{from{scale:1.055}to{scale:1}}
+@keyframes tool-in{from{opacity:0;translate:0 var(--entry-y)}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){.life.has-marker::after{transition:none}}
 
 /* Les quatre étapes se parcourent avec le défilement natif de la page. */
 .tools-path.is-pinned::after{content:"";display:block;height:280svh}
