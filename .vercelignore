@@ -1,0 +1,9 @@
+.work/
+figma/
+node_modules/
+*.fig
+*.zip
+Poomli-*.png
+Poomli-inspirations.html
+.git/
+.env*

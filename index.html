@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poomli · Ton planning de grossesse personnalisé</title>
+<meta name="description" content="Organise ta grossesse et prépare l’arrivée de bébé avec Poomli. Retrouve tes rendez-vous, démarches, achats et rappels dans ton planning personnalisé.">
+<meta name="theme-color" content="#fff7df">
+<link rel="canonical" href="https://poomli.fr/">
+<meta property="og:image" content="https://poomli-landing.vercel.app/assets/poomli-hero.jpg">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Poomli · Ton planning de grossesse personnalisé">
+<meta property="og:description" content="Tes rendez-vous, tes démarches et tes achats pour bébé, semaine après semaine.">
+<link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/tiro-telugu-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" media="(max-width:760px) and (orientation:portrait)" href="assets/poomli-portrait.jpg" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width:761px), (orientation:landscape)" href="assets/poomli-hero.jpg" fetchpriority="high">
+<link rel="icon" href="assets/mascotte-poomli.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<main id="accueil">
+ <section class="hero" data-name="01   Film plein cadre, application et chiffres clés">
+  <div class="scene">
+  <div class="visual" aria-hidden="true">
+   <video id="ambiance" data-name="Film de fond • 8 secondes" muted playsinline loop preload="none"></video>
+   <div class="shade"></div>
+  </div>
+<header data-name="01   Navigation">
+ <div class="wrap bar">
+  <div class="island"><a class="brand" href="#accueil"><img src="assets/logo-poomli-horizontal.png" alt="Poomli, le compagnon des futurs parents"></a>
+  <nav id="nav" aria-label="Navigation principale"><a href="#produit">Comment ça marche</a><a href="#avis">Avis des parents</a><a href="#tarifs">Tarifs</a><a href="#faq">FAQ</a><a class="mobile" href="https://poomli.fr/auth/login">Se connecter</a></nav></div>
+  <div class="actions"><a class="login" href="https://poomli.fr/auth/login">Se connecter</a><a class="btn small" href="#tarifs">Essai gratuit <i class="arrow"></i></a><button id="toggle" aria-controls="nav" aria-expanded="false" aria-label="Menu"><i></i><i></i></button></div>
+ </div>
+</header>
+  <div class="wrap intro">
+   <div class="copy">
+    <a class="proof" href="#avis-google"><div class="portraits"><img src="assets/sophia-portrait.jpg" alt="Sophia"><img src="assets/avis-anais-portrait.jpg" alt="Anaïs"><img src="assets/avis-johanna-portrait.jpg" alt="Johanna"></div><i class="stars" aria-hidden="true"></i><span>5/5 sur Google</span></a>
+    <h1>Ta grossesse,<br><em>l’esprit léger.</em></h1>
+    <p><span class="long-copy">Tes rendez‑vous, tes démarches et tes achats pour bébé dans un planning personnalisé, semaine après semaine.</span><span class="short-copy">Tes rendez‑vous, démarches et achats pour bébé dans un seul planning personnalisé.</span></p>
+    <div class="cta"><a class="btn" href="#tarifs">Essayer gratuitement <i class="arrow"></i></a>
+     <button class="watch" data-film="haut-de-page" aria-label="Voir la démo de Poomli, 35 secondes"><i class="play"></i>Voir la démo <small>35 s</small></button>
+    </div>
+    <div class="note">7 jours offerts, puis abonnement résiliable en ligne.</div>
+   </div>
+  </div>
+  </div>
+  <div class="numbers" data-name="Poomli en chiffres" aria-label="Poomli en chiffres">
+   <div class="band">
+   <div class="stats">
+    <div><strong>+100</strong><span>parents l’ont essayé</span></div>
+    <i></i><div><strong>350</strong><span>parents interrogés</span></div>
+    <i></i><div><strong>+70</strong><span>courriers prêts</span></div>
+    <i></i><div><strong>3 ans</strong><span>de suivi après la naissance</span></div>
+   </div>
+  </div></div>
+ </section>
+ <section class="press wrap" id="presse" aria-labelledby="press-title" data-name="02   Presse">
+  <h2 id="press-title">Ils parlent <br>de Poomli<svg aria-hidden="true" viewBox="0 0 202 20" fill="none">
+   <path d="M3 15Q83 -3 198 7Q132 5 78 17" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg></h2>
+  <figure class="magic">
+   <img src="assets/magicmaman.svg" alt="Magicmaman">
+   <figcaption>« Démarches, rendez-vous, aides, organisation de bébé, prendre du temps pour souffler… difficile de penser à tout après l’accouchement. »</figcaption>
+  </figure>
+  <figure class="progres">
+   <img src="assets/le-progres.png" alt="Le Progrès">
+   <figcaption>« …elle a souhaité créer un outil complet pour aider les parents à mieux organiser l’arrivée de bébé. »</figcaption>
+  </figure>
+  <figure class="tribune">
+   <img src="assets/tribune-de-lyon.svg" alt="Tribune de Lyon">
+   <figcaption>« Une jeune maman crée un site pour guider les parents durant la grossesse »</figcaption>
+  </figure>
+  <figure class="rcf">
+   <img src="assets/rcf.webp" alt="RCF Lyon">
+   <figcaption>Gaëlle Pairel présente son Baby Planner Digital et sa mission auprès des futurs parents.</figcaption>
+  </figure>
+ </section>
+ <section class="wrap space" id="produit" data-current="planning" data-name="03   Visite de Poomli et outils" aria-label="Découvre Poomli">
+  <div class="product-path">
+   <div class="product">
+    <button type="button" class="tour-art" aria-label="Agrandir l’écran présenté" data-name="Aperçu de l’application">
+     <svg class="tour-lines" width="600" height="650" viewBox="0 0 600 650" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+      <path d="M-21 492C190 233 45 68 368 47S552 169 663 178M-48 558C322 253 191 744 677 427" stroke="white" stroke-opacity=".62" stroke-width="2"/>
+      <g stroke="#91601a" stroke-width="4" stroke-linecap="round"><path d="m122 117-18-15m34 1-7-22m-21 54-22-3"/><path d="M484 398c-14-17-46-2-9 37 53-20 27-48 9-37Z" stroke-linejoin="round"/></g>
+     </svg>
+     <img id="demo" src="assets/app-planning-2026-10.webp" alt="Mon planning de la semaine dans Poomli">
+     <span class="tour-note" aria-hidden="true"><img src="assets/mascotte-poomli.png" alt=""><span><strong>Cette semaine</strong><span>Prendre rendez-vous</span></span></span>
+     <span class="tour-check" aria-hidden="true"><i class="check"></i><strong>Dossier crèche déposé</strong></span>
+    </button>
+    <div class="tour-copy">
+     <div class="tour-choices" role="group" aria-label="Choisir un écran de Poomli">
+      <button data-view="planning" aria-pressed="true"><i class="icon calendar"></i>Planning</button>
+      <button data-view="aides" aria-pressed="false"><i class="icon wallet"></i>Aides</button>
+      <button data-view="courrier" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#39251f" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg>Courriers</button>
+      <button data-view="accueil" aria-pressed="false"><i class="icon pair"></i>À deux</button>
+     </div>
+     <div class="tour-slides" aria-live="polite" aria-atomic="true">
+      <div data-image="assets/app-planning-2026-10.webp" data-caption="Mon planning de la semaine dans Poomli" data-note="Cette semaine|Prendre rendez-vous|Dossier crèche déposé">
+       <h2>Cette semaine, <br>je fais quoi ?</h2>
+       <p><span class="long-copy">Indique la date prévue pour l’arrivée de bébé. Poomli organise tes rendez-vous, tes démarches et tes achats, semaine après semaine.</span><span class="short-copy">Indique ton terme. Poomli planifie tes rendez‑vous, démarches et achats de la semaine.</span></p>
+      </div>
+      <div aria-hidden="true" data-image="assets/app-aides-2026-10.webp" data-caption="Exemple d’estimation des aides financières" data-note="Mode de garde|Crèche ou nounou ?|Estimation prête">
+       <h2>À quelles aides <br>ai-je droit ?</h2>
+       <p><span class="long-copy">Estime les aides possibles pour ta famille et compare le coût d’une crèche et d’une assistante maternelle, une fois les aides déduites.</span><span class="short-copy">Estime tes aides et compare ce qui reste à payer entre crèche et assistante maternelle.</span></p>
+      </div>
+      <div aria-hidden="true" data-image="assets/app-courrier.webp" data-caption="Modèle de demande de congé paternité" data-note="Pour l’employeur|Demande de congé|Courrier prêt à relire">
+       <h2>Mon congé, <br>quel courrier ?</h2>
+       <p><span class="long-copy">Choisis parmi plus de 70 courriers. Poomli reprend tes informations et les dates de ton congé. Tu peux modifier chaque mot avant l’envoi.</span><span class="short-copy">Choisis parmi plus de 70 modèles. Poomli remplit tes dates de congé. Tu relis et tu envoies.</span></p>
+      </div>
+      <div aria-hidden="true" data-image="assets/app-accueil-2026-10.webp" data-caption="Accueil partagé en mode couple dans Poomli" data-note="À préparer à deux|La liste de naissance|Valise bouclée">
+       <h2>Et si on faisait <br>équipe ?</h2>
+       <p><span class="long-copy">Invite ton ou ta partenaire. Chacun a son accès au même planning. Vous vous répartissez les tâches et vous pouvez même voter pour vos prénoms préférés.</span><span class="short-copy">Chacun a son accès pour se répartir les tâches et voter pour ses prénoms préférés.</span></p>
+      </div>
+     </div>
+     <div class="tour-bottom">
+      <div class="tour-arrows">
+       <button aria-label="Fonctionnalité précédente"><i class="arrow"></i></button>
+       <button aria-label="Fonctionnalité suivante"><i class="arrow"></i></button>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <section id="outils" data-name="Outils par étape" aria-labelledby="outils-title">
+   <h2 id="outils-title">De l’envie de bébé <span>à ses 3 ans.<svg aria-hidden="true" viewBox="0 0 40 41" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M4 19 10 3M16 25 31 12M21 36 37 33"/></svg></span></h2>
+   <div class="life" role="group" aria-label="Étapes de la parentalité">
+    <button type="button" aria-pressed="false" aria-controls="outils-projet"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3" /><path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4" /><path d="M5 21h14" /></svg></span>Projet bébé</button>
+    <button type="button" aria-pressed="true" aria-controls="outils-grossesse"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></svg></span>Grossesse</button>
+    <button type="button" aria-pressed="false" aria-controls="outils-naissance"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5" /><path d="M15 12h.01" /><path d="M19.38 6.813A9 9 0 0 1 20.8 10.2a2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1" /><path d="M9 12h.01" /></svg></span>Naissance</button>
+    <button type="button" aria-pressed="false" aria-controls="outils-enfance"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0" /><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0" /><path d="M16 17h4" /><path d="M4 13h4" /></svg></span>Jusqu’à 3 ans</button>
+   </div>
+   <div class="tool-sets">
+    <div id="outils-projet" role="group" aria-label="Projet bébé" hidden>
+     <button type="button" class="tool-card" aria-expanded="false" aria-controls="details-cycle">
+      <img src="assets/etapes/cycle.jpg" alt="" loading="lazy" decoding="async" style="object-position:45% 50%">
+      <span class="tool-topic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12.127 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5.125" /><path d="M14.62 17.8A2.25 2.25 0 1 1 18 14.836a2.25 2.25 0 1 1 3.38 2.966l-2.626 2.856a.998.998 0 0 1-1.507 0z" /><path d="M16 2v3" /><path d="M3 9h18" /><path d="M8 2v3" /></svg>Mon cycle</span>
+      <span class="tool-plus" aria-hidden="true"></span>
+      <span class="tool-text">
+       <span class="tool-promise">Suis ton cycle <strong>au jour le jour.</strong></span>
+       <span class="tool-detail" id="details-cycle" hidden>Calendrier du cycle, jours fertiles et journal personnel.</span>
+      </span>
+     </button>
+     <button type="button" class="tool-card" aria-expanded="false" aria-controls="details-preparatifs">
+      <img src="assets/etapes/preparatifs.jpg" alt="" loading="lazy" decoding="async" style="object-position:52% 50%">
+      <span class="tool-topic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /><path d="M2 6h4" /><path d="M2 10h4" /><path d="M2 14h4" /><path d="M2 18h4" /><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /></svg>Mes préparatifs</span>
+      <span class="tool-plus" aria-hidden="true"></span>
+      <span class="tool-text">
+       <span class="tool-promise">Fais le point <strong>avant la grossesse.</strong></span>
+       <span class="tool-detail" id="details-preparatifs" hidden>Bilan avant la grossesse, suivi des suppléments et rituels du quotidien.</span>
+      </span>
+     </button>
+     <button type="button" class="tool-card" aria-expanded="false" aria-controls="details-detente">
+      <img src="assets/etapes/detente.jpg" alt="" loading="lazy" decoding="async" style="object-position:55% 50%">
+      <span class="tool-topic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1" /><circle cx="12" cy="8" r="2" /><path d="M12 10v12" /><path d="M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5" /><path d="M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5" /></svg>Du temps pour moi</span>
+      <span class="tool-plus" aria-hidden="true"></span>
+      <span class="tool-text">
+       <span class="tool-promise">Un moment pour toi, <strong>à ton rythme.</strong></span>
+       <span class="tool-detail" id="details-detente" hidden>Préparation mentale et calendrier chinois pour s’amuser.</span>
+      </span>
+     </button>
+    </div>
+    <div id="outils-grossesse" role="group" aria-label="Grossesse">
+     <button type="button" class="tool-card" aria-expanded="false" aria-controls="details-grossesse">
+      <img src="assets/etapes/grossesse.jpg" alt="" loading="lazy" decoding="async" style="object-position:55% 50%">
+      <span class="tool-topic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12.127 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5.125" /><path d="M14.62 17.8A2.25 2.25 0 1 1 18 14.836a2.25 2.25 0 1 1 3.38 2.966l-2.626 2.856a.998.998 0 0 1-1.507 0z" /><path d="M16 2v3" /><path d="M3 9h18" /><path d="M8 2v3" /></svg>Ma grossesse</span>
+      <span class="tool-plus" aria-hidden="true"></span>
+      <span class="tool-text">
+       <span class="tool-promise">Tes rendez‑vous <strong>en un coup d’œil.</strong></span>
+       <span class="tool-detail" id="details-grossesse" hidden>Rendez-vous, échographies, poids, alimentation, vaccins, mouvements de bébé et contractions.</span>
+      </span>
+     </button>
+     <button type="button" class="tool-card" aria-expanded="false" aria-controls="details-valise">
+      <img src="assets/etapes/valise.jpg" alt="" loading="lazy" decoding="async" style="object-position:43% 50%">
+      <span class="tool-topic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" /><path d="M8 10h8" /><path d="M8 18h8" /><path d="M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6" /><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" /></svg>Mes préparatifs</span>
+      <span class="tool-plus" aria-hidden="true"></span>
+      <span class="tool-text">
+       <span class="tool-promise">Ta valise de maternité, <strong>sans rien oublier.</strong></span>
+       <span class="tool-detail" id="details-valise" hidden>Projet de naissance, valise, classeur maternité, trousse à pharmacie et liste de naissance.</span>
+      </span>
+     </button>
+     <button type="button" class="tool-card" aria-expanded="false" aria-controls="details-budget">
+      <img src="assets/etapes/budget.jpg" alt="" loading="lazy" decoding="async" style="object-position:49% 50%">
+      <span class="tool-topic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></svg>Mon budget</span>
+      <span class="tool-plus" aria-hidden="true"></span>
+      <span class="tool-text">
+       <span class="tool-promise">Estime tes aides <strong>pour bébé.</strong></span>
+       <span class="tool-detail" id="details-budget" hidden>Estimation des aides, congés maternité et paternité, comparaison des modes de garde et courriers.</span>
+      </span>
+     </button>
+     <button type="button" class="tool-card" aria-expanded="false" aria-controls="details-prenoms">
+      <img src="assets/etapes/prenoms.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 50%">
+      <span class="tool-topic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762" /></svg>À deux</span>
+      <span class="tool-plus" aria-hidden="true"></span>
+      <span class="tool-text">
+       <span class="tool-promise">Choisissez ensemble <strong>son prénom.</strong></span>
+       <span class="tool-detail" id="details-prenoms" hidden>Planning partagé, tâches du coparent, choix du prénom et organisation de la baby shower.</span>
+      </span>
+     </button>
+     <button type="button" class="tool-card" aria-expanded="false" aria-controls="details-journal">
+      <img src="assets/etapes/journal.jpg" alt="" loading="lazy" decoding="async" style="object-position:53% 50%">
+      <span class="tool-topic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /><path d="M2 6h4" /><path d="M2 10h4" /><path d="M2 14h4" /><path d="M2 18h4" /><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /></svg>Mon quotidien</span>
+      <span class="tool-plus" aria-hidden="true"></span>
+      <span class="tool-text">
+       <span class="tool-promise">Garde une trace <strong>de ces neuf mois.</strong></span>
+       <span class="tool-detail" id="details-journal" hidden>Journal de grossesse, respiration, repas à préparer à l’avance et suivi du lait tiré.</span>
+      </span>
+     </button>
+     <button type="button" class="tool-card" aria-expanded="false" aria-controls="details-echographie">
+      <img src="assets/etapes/echographie.jpg" alt="" loading="lazy" decoding="async" style="object-position:64% 50%">
+      <span class="tool-topic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /><path d="M7.828 13.07A3 3 0 0 1 12 8.764a3 3 0 0 1 4.172 4.306l-3.447 3.62a1 1 0 0 1-1.449 0z" /></svg>Mes repères</span>
+      <span class="tool-plus" aria-hidden="true"></span>
+      <span class="tool-text">
+       <span class="tool-promise">Découvre comment <strong>bébé grandit.</strong></span>
+       <span class="tool-detail" id="details-echographie" hidden>Développement de bébé semaine par semaine, rappels personnalisés et guides des expertes.</span>
+      </span>
+     </button>
+    </div>
+    <div id="outils-naissance" role="group" aria-label="Naissance" hidden>
+     <button type="button" class="tool-card" aria-expanded="false" aria-controls="details-journees">
+      <img src="assets/etapes/journees.jpg" alt="" loading="lazy" decoding="async" style="object-position:36% 50%">
+      <span class="tool-topic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M18 5h4" /><path d="M20 3v4" /><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg>Ses journées</span>
+      <span class="tool-plus" aria-hidden="true"></span>
+      <span class="tool-text">
+       <span class="tool-promise">Retrouve l’heure <strong>du dernier biberon.</strong></span>
+       <span class="tool-detail" id="details-journees" hidden>Tétées, biberons, couches, sommeil, temps d’éveil, rituel du soir et semaine type.</span>
+      </span>
+     </button>
+     <button type="button" class="tool-card" aria-expanded="false" aria-controls="details-sante">
+      <img src="assets/etapes/sante.jpg" alt="" loading="lazy" decoding="async" style="object-position:53% 50%">
+      <span class="tool-topic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /><path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27" /></svg>Sa santé</span>
+      <span class="tool-plus" aria-hidden="true"></span>
+      <span class="tool-text">
+       <span class="tool-promise">Suis sa croissance <strong>au fil des mois.</strong></span>
+       <span class="tool-detail" id="details-sante" hidden>Rendez-vous, courbe de croissance, température, vaccins et récapitulatif de la journée.</span>
+      </span>
+     </button>
+     <button type="button" class="tool-card" aria-expanded="false" aria-controls="details-repos">
+      <img src="assets/etapes/repos.jpg" alt="" loading="lazy" decoding="async" style="object-position:51% 50%">
+      <span class="tool-topic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1" /><circle cx="12" cy="8" r="2" /><path d="M12 10v12" /><path d="M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5" /><path d="M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5" /></svg>Mon bien-être</span>
+      <span class="tool-plus" aria-hidden="true"></span>
+      <span class="tool-text">
+       <span class="tool-promise">Prends soin de toi <strong>après la naissance.</strong></span>
+       <span class="tool-detail" id="details-repos" hidden>Respiration, cycle, poids, hydratation, nutriments, recettes, repas à préparer et lait tiré.</span>
+      </span>
+     </button>
+     <button type="button" class="tool-card" aria-expanded="false" aria-controls="details-demarches">
+      <img src="assets/etapes/demarches.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 50%">
+      <span class="tool-topic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M13 22h5a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v7" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M3.62 18.8A2.25 2.25 0 1 1 7 15.836a2.25 2.25 0 1 1 3.38 2.966l-2.626 2.856a1 1 0 0 1-1.507 0z" /></svg>Nos démarches</span>
+      <span class="tool-plus" aria-hidden="true"></span>
+      <span class="tool-text">
+       <span class="tool-promise">Prépare les papiers <strong>de bébé.</strong></span>
+       <span class="tool-detail" id="details-demarches" hidden>Déclaration de naissance, courriers, congés, aides, mode de garde et liste de naissance.</span>
+      </span>
+     </button>
+     <button type="button" class="tool-card" aria-expanded="false" aria-controls="details-souvenirs">
+      <img src="assets/etapes/souvenirs.jpg" alt="" loading="lazy" decoding="async" style="object-position:54% 50%">
+      <span class="tool-topic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" /><path d="M8.62 9.8A2.25 2.25 0 1 1 12 6.836a2.25 2.25 0 1 1 3.38 2.966l-2.626 2.856a.998.998 0 0 1-1.507 0z" /></svg>Nos souvenirs</span>
+      <span class="tool-plus" aria-hidden="true"></span>
+      <span class="tool-text">
+       <span class="tool-promise">Crée son tout premier <strong>album photo.</strong></span>
+       <span class="tool-detail" id="details-souvenirs" hidden>Faire-part, album photo, premières fois et petits moments à garder en mémoire.</span>
+      </span>
+     </button>
+     <button type="button" class="tool-card" aria-expanded="false" aria-controls="details-eveil">
+      <img src="assets/etapes/eveil.jpg" alt="" loading="lazy" decoding="async" style="object-position:51% 50%">
+      <span class="tool-topic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2" /><rect x="14" y="2" width="8" height="8" rx="1" /></svg>Ses découvertes</span>
+      <span class="tool-plus" aria-hidden="true"></span>
+      <span class="tool-text">
+       <span class="tool-promise">Trouve une activité <strong>pour son âge.</strong></span>
+       <span class="tool-detail" id="details-eveil" hidden>Berceuses, bibliothèque, activités d’éveil et guides des professionnelles de la périnatalité.</span>
+      </span>
+     </button>
+    </div>
+    <div id="outils-enfance" role="group" aria-label="Jusqu’à 3 ans" hidden>
+     <button type="button" class="tool-card" aria-expanded="false" aria-controls="details-repas">
+      <img src="assets/etapes/repas.jpg" alt="" loading="lazy" decoding="async" style="object-position:47% 50%">
+      <span class="tool-topic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" /><path d="M7 2v20" /><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7" /></svg>Ses repas</span>
+      <span class="tool-plus" aria-hidden="true"></span>
+      <span class="tool-text">
+       <span class="tool-promise">Fais-lui découvrir <strong>de nouvelles saveurs.</strong></span>
+       <span class="tool-detail" id="details-repas" hidden>Guide de la diversification, recettes, nutriments et préparation des repas de la semaine.</span>
+      </span>
+     </button>
+     <button type="button" class="tool-card" aria-expanded="false" aria-controls="details-sommeil">
+      <img src="assets/etapes/sommeil.jpg" alt="" loading="lazy" decoding="async" style="object-position:61% 50%">
+      <span class="tool-topic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M18 5h4" /><path d="M20 3v4" /><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg>Son rythme</span>
+      <span class="tool-plus" aria-hidden="true"></span>
+      <span class="tool-text">
+       <span class="tool-promise">Crée votre <strong>rituel du soir.</strong></span>
+       <span class="tool-detail" id="details-sommeil" hidden>Sommeil, temps d’éveil, routine du soir, semaine type et suivi de la croissance.</span>
+      </span>
+     </button>
+     <button type="button" class="tool-card" aria-expanded="false" aria-controls="details-pediatre">
+      <img src="assets/etapes/pediatre.jpg" alt="" loading="lazy" decoding="async" style="object-position:52% 50%">
+      <span class="tool-topic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /><path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27" /></svg>Sa santé</span>
+      <span class="tool-plus" aria-hidden="true"></span>
+      <span class="tool-text">
+       <span class="tool-promise">Retrouve les dates <strong>de ses vaccins.</strong></span>
+       <span class="tool-detail" id="details-pediatre" hidden>Rendez-vous, température, suivi des vaccins et rappels.</span>
+      </span>
+     </button>
+     <button type="button" class="tool-card" aria-expanded="false" aria-controls="details-premiers-pas">
+      <img src="assets/etapes/premiers-pas.jpg" alt="" loading="lazy" decoding="async" style="object-position:52% 50%">
+      <span class="tool-topic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" /><path d="M8.62 9.8A2.25 2.25 0 1 1 12 6.836a2.25 2.25 0 1 1 3.38 2.966l-2.626 2.856a.998.998 0 0 1-1.507 0z" /></svg>Ses premières fois</span>
+      <span class="tool-plus" aria-hidden="true"></span>
+      <span class="tool-text">
+       <span class="tool-promise">Raconte ses premiers <strong>petits exploits.</strong></span>
+       <span class="tool-detail" id="details-premiers-pas" hidden>Album, faire-part, éveil, berceuses, bibliothèque et guides pour s’habiller seul ou partir en vacances.</span>
+      </span>
+     </button>
+     <button type="button" class="tool-card" aria-expanded="false" aria-controls="details-creche">
+      <img src="assets/etapes/creche.jpg" alt="" loading="lazy" decoding="async" style="object-position:39% 50%">
+      <span class="tool-topic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8.62 13.8A2.25 2.25 0 1 1 12 10.836a2.25 2.25 0 1 1 3.38 2.966l-2.626 2.856a.998.998 0 0 1-1.507 0z" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>Notre organisation</span>
+      <span class="tool-plus" aria-hidden="true"></span>
+      <span class="tool-text">
+       <span class="tool-promise">Organise ses journées <strong>à la crèche.</strong></span>
+       <span class="tool-detail" id="details-creche" hidden>Mode de garde, aides, démarches, courriers et planning familial partagé.</span>
+      </span>
+     </button>
+     <button type="button" class="tool-card" aria-expanded="false" aria-controls="details-bien-etre">
+      <img src="assets/etapes/bien-etre.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 50%">
+      <span class="tool-topic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1" /><circle cx="12" cy="8" r="2" /><path d="M12 10v12" /><path d="M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5" /><path d="M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5" /></svg>Du temps pour moi</span>
+      <span class="tool-plus" aria-hidden="true"></span>
+      <span class="tool-text">
+       <span class="tool-promise">Simplifie tes repas <strong>de la semaine.</strong></span>
+       <span class="tool-detail" id="details-bien-etre" hidden>Suivi du cycle, hydratation, poids, lait tiré, respiration et bien-être.</span>
+      </span>
+     </button>
+    </div>
+   </div>
+   <div class="tools-footer">
+    <div class="tools-nav">
+     <div class="tools-progress" aria-hidden="true"><span></span></div>
+     <button type="button" aria-label="Outil précédent" disabled><i class="arrow"></i></button>
+     <button type="button" aria-label="Outil suivant"><i class="arrow"></i></button>
+    </div>
+    <a class="btn" href="#tarifs">Essayer Poomli gratuitement <i class="arrow"></i></a>
+   </div>
+  </section>
+ </section>
+ <section class="reviews" id="avis" data-name="04   Témoignages vidéo"><div class="wrap space">
+   <div class="reviews-head"><div><h2>Elles ont essayé Poomli.</h2></div>
+   <a class="link" href="#avis-google">Lire les avis écrits <i class="arrow"></i></a></div>
+    <div class="story-list" role="group" aria-label="Témoignages vidéo">
+    <div class="story">
+     <video playsinline controls preload="none" src="assets/sophia.mp4" poster="assets/sophia.jpg" aria-label="Le témoignage de Sophia" hidden></video>
+     <button type="button" class="story-start" aria-label="Voir le témoignage de Sophia"><img src="assets/sophia.jpg" alt=""><div class="tint"></div><div class="caption"><span>Sophia</span><i class="play"></i></div></button>
+    </div>
+    <div class="story">
+     <video playsinline controls preload="none" src="assets/avis-anais.mp4" poster="assets/avis-anais.jpg" aria-label="Le témoignage d’Anaïs" hidden></video>
+     <button type="button" class="story-start" aria-label="Voir le témoignage d’Anaïs"><img src="assets/avis-anais.jpg" alt=""><div class="tint"></div><div class="caption"><span>Anaïs</span><i class="play"></i></div></button>
+    </div>
+    <div class="story">
+     <video playsinline controls preload="none" src="assets/avis-johanna.mp4" poster="assets/avis-johanna.jpg" aria-label="Le témoignage de Johanna" hidden></video>
+     <button type="button" class="story-start" aria-label="Voir le témoignage de Johanna"><img src="assets/avis-johanna.jpg" alt=""><div class="tint"></div><div class="caption"><span>Johanna</span><i class="play"></i></div></button>
+    </div>
+    <div class="story">
+     <video playsinline controls preload="none" src="assets/avis-melisa.mp4" poster="assets/avis-melisa.jpg" aria-label="Le témoignage de Melisa" hidden></video>
+     <button type="button" class="story-start" aria-label="Voir le témoignage de Melisa"><img src="assets/avis-melisa.jpg" alt=""><div class="tint"></div><div class="caption"><span>Melisa</span><i class="play"></i></div></button>
+    </div>
+    </div>
+ </div></section>
+
+ <section id="avis-google" class="written" aria-labelledby="review-title" aria-roledescription="carrousel" data-name="04b   Avis écrits des parents">
+  <div class="wrap">
+   <div class="review-heading">
+    <h2 id="review-title">Les parents en parlent <em>mieux que nous.</em></h2>
+    <a class="review-rating" href="https://www.google.com/maps/place/?cid=4495282223775132050" target="_blank" rel="noopener noreferrer"><i class="stars" aria-hidden="true"></i>5 étoiles sur Google</a>
+   </div>
+   <div class="review-track" id="review-track" tabindex="0" role="group" aria-label="Avis Google des parents">
+    <article class="review-card" aria-label="Avis de Kévin">
+     <i class="stars" role="img" aria-label="5 étoiles sur 5"></i>
+     <blockquote>Meilleure appli pour les femmes enceintes. J'ai offert poomli en cadeau a ma femme et grâce à ça elle est vit sereinement se grossesse.</blockquote>
+     <button type="button" class="review-more" aria-haspopup="dialog" aria-controls="review-detail" aria-label="Lire la suite de l’avis de Kévin" hidden>Lire la suite</button>
+     <div class="review-author"><strong>Kévin</strong>, papa, a offert Poomli à sa femme · Avis Google</div>
+    </article>
+    <article class="review-card" aria-label="Avis de Marion">
+     <i class="stars" role="img" aria-label="5 étoiles sur 5"></i>
+     <blockquote>C'est une application d'accompagnement à la grossesse facile et claire à utiliser : on y retrouve tout ce dont on a besoin pour avancer sereinement dans la grossesse. En un clic on a la réponse à notre interrogation et on est vite rassuré. Le planning semaine par semaine ainsi que tous les outils et guides mis en place sont très utiles.</blockquote>
+     <button type="button" class="review-more" aria-haspopup="dialog" aria-controls="review-detail" aria-label="Lire la suite de l’avis de Marion" hidden>Lire la suite</button>
+     <div class="review-author"><strong>Marion</strong>, future maman · Avis Google</div>
+    </article>
+    <article class="review-card" aria-label="Avis de Laura">
+     <i class="stars" role="img" aria-label="5 étoiles sur 5"></i>
+     <blockquote>Poomli est devenue ma bible depuis que je suis enceinte, j’étais vraiment perdue dans la masse d’informations et l’appli nous aide au quotidien à nous organiser mon conjoint et moi. Tout est regroupé en seul endroit, ce qui est beaucoup plus pratique (tâches à faire, liste de naissance, jeu de pronostic pour les proches etc). Il y a également toutes les listes (valise maternité…) et guides (accouchement, allaitement) que j’utilise quotidiennement en ce moment ! L’appli est vraiment complète</blockquote>
+     <button type="button" class="review-more" aria-haspopup="dialog" aria-controls="review-detail" aria-label="Lire la suite de l’avis de Laura" hidden>Lire la suite</button>
+     <div class="review-author"><strong>Laura</strong>, future maman · Avis Google</div>
+    </article>
+    <article class="review-card" aria-label="Avis de Hugo">
+     <i class="stars" role="img" aria-label="5 étoiles sur 5"></i>
+     <blockquote>Offert en cadeau à ma femme, ça nous a bien simplifié la vie. Je poste rarement des commentaires mais là je veux recommander ça à tous les nouveaux Papa et toutes les nouvelles Maman !</blockquote>
+     <button type="button" class="review-more" aria-haspopup="dialog" aria-controls="review-detail" aria-label="Lire la suite de l’avis de Hugo" hidden>Lire la suite</button>
+     <div class="review-author"><strong>Hugo</strong>, futur papa · Avis Google</div>
+    </article>
+    <article class="review-card" aria-label="Avis de Julie">
+     <i class="stars" role="img" aria-label="5 étoiles sur 5"></i>
+     <blockquote>L'outil idéal pour préparer et vivre sa grossesse sereinement. J'adore les to-do lists à cocher : je sais toujours quoi faire et quand, et c'est super satisfaisant de voir les tâches avancer ! J'aime aussi suivre semaine après semaine l'évolution de bébé et les changements côté maman. Tout est au même endroit, c'est simple et rassurant. Je recommande à toutes les futures mamans ! 🤰💛</blockquote>
+     <button type="button" class="review-more" aria-haspopup="dialog" aria-controls="review-detail" aria-label="Lire la suite de l’avis de Julie" hidden>Lire la suite</button>
+     <div class="review-author"><strong>Julie</strong>, future maman · Avis Google</div>
+    </article>
+    <article class="review-card" aria-label="Avis de Mélissa">
+     <i class="stars" role="img" aria-label="5 étoiles sur 5"></i>
+     <blockquote>Je recommande Poomli les yeux fermés. Le site est vraiment utile, bien pensé et aide énormément à trouver des réponses aux questions qu'on peut se poser. On sent qu'il y a un vrai travail derrière et de la bienveillance dans la façon dont tout est présenté. Merci pour cette découverte, ça m'a beaucoup aidée et rassurée.</blockquote>
+     <button type="button" class="review-more" aria-haspopup="dialog" aria-controls="review-detail" aria-label="Lire la suite de l’avis de Mélissa" hidden>Lire la suite</button>
+     <div class="review-author"><strong>Mélissa</strong>, future maman · Avis Google</div>
+    </article>
+    <article class="review-card" aria-label="Avis de Estelle">
+     <i class="stars" role="img" aria-label="5 étoiles sur 5"></i>
+     <blockquote>Une superbe expérience ! Enfin un endroit où l'on trouve ce que l'on a besoin ! Personnellement j'avais 3 ou 4 applications de grossesse différentes pour suivre l'évolution de celle-ci et puis j'ai découvert Poomli où y'a absolument TOUT ! Une to do liste quotidienne, des rappels importants, un mode co parent, des pré-courriers administratifs (fini la prise de tête). Bref je recommande fortement</blockquote>
+     <button type="button" class="review-more" aria-haspopup="dialog" aria-controls="review-detail" aria-label="Lire la suite de l’avis de Estelle" hidden>Lire la suite</button>
+     <div class="review-author"><strong>Estelle</strong>, future maman · Avis Google</div>
+    </article>
+    <article class="review-card" aria-label="Avis de Anaïs">
+     <i class="stars" role="img" aria-label="5 étoiles sur 5"></i>
+     <blockquote>POOMLI un véritable bijou pour l'organisation quotidienne, moins de stress tout est pensé pour nous aider à vivre notre grossesse sereinement, des conseils et des tips pour gérer le quotidien. Des to do list, Des rappels, le CO parent est bien présent dans l'aventure il peut participer aux tâches, une application ou l'on pense aussi à lui, le top. Des aides pour tous les jours (courrier, congé maternité...) Je recommande +++</blockquote>
+     <button type="button" class="review-more" aria-haspopup="dialog" aria-controls="review-detail" aria-label="Lire la suite de l’avis de Anaïs" hidden>Lire la suite</button>
+     <div class="review-author"><strong>Anaïs</strong>, future maman · Avis Google</div>
+    </article>
+    <article class="review-card" aria-label="Avis de Thibault">
+     <i class="stars" role="img" aria-label="5 étoiles sur 5"></i>
+     <blockquote>Un cadeau qui a vraiment fait plaisir à ma sœur ! Elle en est ravie ! Merci Poomli. Une créatrice vraiment présente et à l'écoute</blockquote>
+     <button type="button" class="review-more" aria-haspopup="dialog" aria-controls="review-detail" aria-label="Lire la suite de l’avis de Thibault" hidden>Lire la suite</button>
+     <div class="review-author"><strong>Thibault</strong>, a offert Poomli à sa sœur · Avis Google</div>
+    </article>
+    <article class="review-card" aria-label="Avis de Mathilde C.">
+     <i class="stars" role="img" aria-label="5 étoiles sur 5"></i>
+     <blockquote>Meilleure application pour organiser la grossesse l'arrivée de bébé et même après la naissance. C'est pas compliqué le baby planner de Poomli rassemble toutes les fonctionnalités utiles : la liste le trousseau les rdv le suivi médical le suivi de la taille de bébé les rdv ... c'est sans fin Gaelle a pensé à tout et tout est accessible au même endroit ! L'outil qui t'enlève ta charge mentale direct !</blockquote>
+     <button type="button" class="review-more" aria-haspopup="dialog" aria-controls="review-detail" aria-label="Lire la suite de l’avis de Mathilde C." hidden>Lire la suite</button>
+     <div class="review-author"><strong>Mathilde C.</strong>, future maman · Avis Google</div>
+    </article>
+    <article class="review-card" aria-label="Avis de Sandy">
+     <i class="stars" role="img" aria-label="5 étoiles sur 5"></i>
+     <blockquote>Un vrai outil utile, clair et bien pensé. De la conception au post-partum, nous avons tout ce dont on a besoin pour se sentir plus serein, moins stressé. Un vrai bijou !</blockquote>
+     <button type="button" class="review-more" aria-haspopup="dialog" aria-controls="review-detail" aria-label="Lire la suite de l’avis de Sandy" hidden>Lire la suite</button>
+     <div class="review-author"><strong>Sandy</strong>, future maman · Avis Google</div>
+    </article>
+    <article class="review-card" aria-label="Avis de Pauline">
+     <i class="stars" role="img" aria-label="5 étoiles sur 5"></i>
+     <blockquote>Super App, merci à la créatrice de nous aider dans ces étapes de transitions de vie !</blockquote>
+     <button type="button" class="review-more" aria-haspopup="dialog" aria-controls="review-detail" aria-label="Lire la suite de l’avis de Pauline" hidden>Lire la suite</button>
+     <div class="review-author"><strong>Pauline</strong>, future maman · Avis Google</div>
+    </article>
+    <article class="review-card" aria-label="Avis de Aurore">
+     <i class="stars" role="img" aria-label="5 étoiles sur 5"></i>
+     <blockquote>Site clair et pratique, à recommander à toutes les futures mamans.</blockquote>
+     <button type="button" class="review-more" aria-haspopup="dialog" aria-controls="review-detail" aria-label="Lire la suite de l’avis de Aurore" hidden>Lire la suite</button>
+     <div class="review-author"><strong>Aurore</strong>, future maman · Avis Google</div>
+    </article>
+    <article class="review-card" aria-label="Avis de Mathilde">
+     <i class="stars" role="img" aria-label="5 étoiles sur 5"></i>
+     <blockquote>J'ai découvert Poomli pendant ma grossesse et honnêtement, c'est le genre d'outil qui enlève énormément de charge mentale aux futurs parents. Le site accompagne vraiment pas à pas dans la préparation de l'arrivée de bébé. Le calendrier de grossesse est très bien pensé : il détaille les démarches, les achats utiles, les rendez-vous importants et les tâches à anticiper semaines après semaines. J'ai aussi beaucoup apprécié l'aide proposée pour construire le projet de naissance. C'est rassurant d'avoir un support structuré pour réfléchir à ses envies et préparer ce moment sereinement. L'outil est pensé pour les vrais besoins des parents, avec une approche pratique et personnalisée avec un questionnaire personnalisé. Je recommande à 100% !</blockquote>
+     <button type="button" class="review-more" aria-haspopup="dialog" aria-controls="review-detail" aria-label="Lire la suite de l’avis de Mathilde" hidden>Lire la suite</button>
+     <div class="review-author"><strong>Mathilde</strong>, future maman · Avis Google</div>
+    </article>
+   </div>
+   <div class="review-progress" aria-hidden="true"><div></div></div>
+   <div class="review-bottom">
+    <div class="review-actions">
+     <button class="review-prev" aria-label="Avis précédent" aria-controls="review-track" type="button"><i class="arrow"></i></button>
+     <button class="review-next" aria-label="Avis suivant" aria-controls="review-track" type="button"><i class="arrow"></i></button>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section id="tarifs" class="wrap space pricing" data-name="06   Choix de la formule" aria-labelledby="tarifs-title">
+  <div class="pricing-intro">
+   <h2 id="tarifs-title">Tout Poomli.<br>7 jours gratuits.</h2>
+   <p>Prépare ta semaine, estime tes aides et invite ton ou ta partenaire dès le premier jour.</p>
+   <div class="pricing-trial">
+    <div><strong>0 €</strong><span>aujourd’hui</span></div>
+    <p>Carte bancaire demandée à l’inscription. Aucun prélèvement pendant l’essai.</p>
+   </div>
+   <ul class="pricing-included" aria-label="Inclus dans toutes les formules">
+    <li><i class="check" aria-hidden="true"></i>Planning personnalisé et rappels</li>
+    <li><i class="check" aria-hidden="true"></i>Plus de 70 modèles de courriers</li>
+    <li><i class="check" aria-hidden="true"></i>Plus de 50 outils et guides pour vous deux</li>
+   </ul>
+  </div>
+  <div class="pricing-picker">
+   <div class="pricing-picker-heading"><h3>Choisis ta formule</h3><p>Toutes les fonctionnalités sont incluses.</p></div>
+   <div class="plans" role="radiogroup" aria-label="Choisis ta formule">
+    <label class="pricing-plan" for="plan-annuel">
+     <input id="plan-annuel" type="radio" name="plan" value="annuel" checked>
+     <i class="radio" aria-hidden="true"></i>
+     <span class="pricing-plan-copy"><span class="pricing-plan-title">12 mois <span class="pricing-saving">−50 %*</span></span><small>59,99 € par an</small></span>
+     <b>5,00 €<small>/ mois env.</small></b>
+    </label>
+    <label class="pricing-plan" for="plan-semestriel">
+     <input id="plan-semestriel" type="radio" name="plan" value="semestriel">
+     <i class="radio" aria-hidden="true"></i>
+     <span class="pricing-plan-copy"><span class="pricing-plan-title">6 mois <span class="pricing-saving">−25 %*</span></span><small>44,99 € tous les 6 mois</small></span>
+     <b>7,50 €<small>/ mois env.</small></b>
+    </label>
+    <label class="pricing-plan" for="plan-mensuel">
+     <input id="plan-mensuel" type="radio" name="plan" value="mensuel">
+     <i class="radio" aria-hidden="true"></i>
+     <span class="pricing-plan-copy"><span class="pricing-plan-title">1 mois</span><small>Paiement mensuel</small></span>
+     <b>9,99 €<small>/ mois</small></b>
+    </label>
+    <a class="btn" id="choix" href="https://poomli.fr/checkout/calendrier?plan=annuel">Démarrer mon essai gratuit <i class="arrow" aria-hidden="true"></i></a>
+    <small id="apres" aria-live="polite">Après les 7 jours gratuits, 59,99 € par an.</small>
+   </div>
+   <p class="pricing-terms">Pour ne rien payer, résilie en ligne avant la fin des 7 jours.</p>
+   <p class="pricing-calculation">* Économies arrondies par rapport au tarif mensuel de 9,99 €.</p>
+  </div>
+ </section>
+ <section class="experts" data-name="07   Les expertes de Poomli">
+  <div class="wrap">
+   
+   <h2>Qui te guide après<br>la naissance ?</h2>
+   <p>Des professionnelles de la périnatalité partagent leurs conseils pour les premières nuits, le retour à la maison et les moments à deux avec bébé.</p>
+   <div class="faces">
+    <div><img src="assets/guide-0.webp" alt="Justine"><strong>Justine</strong><small>Doula postnatale</small></div>
+    <div><img src="assets/guide-2.webp" alt="Valérie"><strong>Valérie</strong><small>Consultante en sommeil</small></div>
+    <div><img src="assets/guide-3.webp" alt="Pauline"><strong>Pauline</strong><small>Accompagnante à la parentalité</small></div>
+    <div><img src="assets/guide-5.webp" alt="Aurélie"><strong>Aurélie</strong><small>Instructrice en massage bébé</small></div>
+   </div>
+   <a class="link" href="https://poomli.fr/nos-expertes">Rencontrer toutes les expertes <i class="arrow"></i></a>
+  </div>
+ </section>
+ <section class="resources wrap space" id="ressources" data-name="08   Ressources offertes">
+  
+  <h2>Trois outils gratuits <em>pour commencer.</em></h2>
+  <div class="resource-list">
+   <a href="https://poomli.fr/classeur-maternite"><div class="drawing"><svg width="200" height="160" viewBox="0 0 200 160" aria-hidden="true" fill="none" stroke="#483823" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"><g transform="rotate(-8 100 80)"><rect x="42" y="23" width="115" height="120" rx="8" fill="#efb846"/><path d="M157 39h9q5 0 5 5v18h-14zm0 28h13v23h-13" fill="#fffdf7"/><rect x="42" y="23" width="101" height="120" rx="8" fill="#fffdf7"/><path d="M59 23v120M35 44h15m-15 18h15m-15 41h15m-15 18h15"/><rect x="73" y="46" width="56" height="44" rx="5" fill="#ffe495"/><path d="M101 78c-26-16-9-26 0-17 10-10 26 1 0 17Z" fill="#fffdf7"/><path d="M82 106h37m-30 9h23"/></g></svg></div><h3>Le classeur maternité <i class="arrow"></i></h3><p>Imprime tes intercalaires et rassemble tes documents au même endroit.</p></a>
+   <a href="https://poomli.fr/valise-maternite"><div class="drawing"><svg width="200" height="160" viewBox="0 0 200 160" aria-hidden="true" fill="none" stroke="#483823" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"><g transform="rotate(6 100 85)"><path d="M73 55V39c0-32 54-32 54 0v16h-9V40c0-21-36-21-36 0v15Z" fill="#fffdf7"/><rect x="23" y="52" width="154" height="85" rx="21" fill="#f3bd4d"/><path d="M40 77h120M50 54v81m100-81v81"/><rect x="64" y="88" width="72" height="39" rx="8" fill="#fffdf7"/><path d="M100 119c-23-14-10-25 0-16 9-9 23 2 0 16Z" fill="#ffd867"/><path d="m122 49 14-13 25 7-6 28-26-6Z" fill="#fffdf7"/><circle cx="135" cy="48" r="3" fill="#f7c351"/></g></svg></div><h3>La valise maternité <i class="arrow"></i></h3><p>Coche ce qui est déjà dans ton sac, pour toi et pour bébé.</p></a>
+   <a href="https://poomli.fr/carte-etape"><div class="drawing"><svg width="200" height="160" viewBox="0 0 200 160" aria-hidden="true" fill="none" stroke="#483823" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"><g transform="rotate(-15 100 80)"><rect x="35" y="18" width="93" height="112" rx="10" fill="#efba50"/><path d="M48 33h67v81H48z" stroke-dasharray="3 5"/></g><g transform="rotate(11 115 80)"><rect x="74" y="26" width="94" height="115" rx="10" fill="#fffdf7"/><circle cx="121" cy="78" r="20" fill="#ffda71"/><path d="M121 48v-5m0 65v5m-30-35h-5m65 0h5m-57-22-4-4m48 48 4 4m-48-4-4 4m48-48 4-4M113 76v2m16-2v2m-13 6q5 6 10 0M101 125h40"/></g></svg></div><h3>Les cartes étapes <i class="arrow"></i></h3><p>Crée tes cartes à imprimer pour les premières photos de bébé.</p></a>
+  </div>
+ </section>
+ <section class="founder" data-name="09   L’histoire de Gaëlle"><div class="wrap founder-box">
+  <img src="assets/gaelle-bebe.jpeg" alt="Gaëlle, fondatrice de Poomli, et son bébé"><div>
+  <h2>« J’ai vécu exactement ce que tu vis. <em>Alors j’ai créé Poomli.</em> »</h2>
+  <p><span class="signature">Gaëlle</span>, maman et fondatrice de Poomli</p>
+  <a class="link" href="https://poomli.fr/a-propos">Découvrir l’histoire de Gaëlle <i class="arrow"></i></a></div>
+ </div></section>
+ <section class="wrap space faq" id="faq" data-name="10   Questions fréquentes">
+  <div><h2>Tes questions, nos réponses.</h2></div>
+  <div class="questions">
+   <details open><summary>Je suis déjà enceinte. Je peux commencer maintenant ?<i class="plus"></i></summary><p>Oui, même si tu es déjà au troisième trimestre. Indique où tu en es pour retrouver les prochaines étapes dans ton planning.</p></details>
+   <details><summary>Faut-il télécharger une application ?<i class="plus"></i></summary><p>Non. Ouvre Poomli dans ton navigateur, sur ton téléphone ou ton ordinateur. Tu peux aussi ajouter un raccourci à ton écran d’accueil.</p></details>
+   <details><summary>Est-ce que je peux utiliser Poomli en solo ?<i class="plus"></i></summary><p>Oui, tu peux gérer ton planning seule. L’invitation d’un ou d’une partenaire reste facultative.</p></details>
+   <details><summary>Et si j’attends des jumeaux ?<i class="plus"></i></summary><p>Ton planning s’adapte aussi aux grossesses multiples, y compris si tu attends des triplés.</p></details>
+   <details><summary>Que se passe-t-il après les 7 jours ?<i class="plus"></i></summary><p>Si tu continues, la formule choisie devient payante à la fin de l’essai. Pour éviter le premier prélèvement, résilie en ligne avant la fin des 7 jours.</p></details>
+  </div>
+ </section>
+ <section class="letters" data-name="10b   Modèles de courriers">
+  <div class="wrap letters-in">
+   <div class="letter-copy">
+    
+    <h2>Le congé approche.<br><em>La lettre est prête.</em></h2>
+    <p>Choisis parmi plus de 70 modèles pour prévenir ton employeur, demander une place en crèche ou préparer ton congé. Poomli remplit tes informations. Tu relis et tu envoies.</p>
+    <button class="link letter-open">Voir un exemple de courrier <i class="arrow"></i></button>
+   </div>
+   <div class="letter-art">
+    <div class="paper-sheet"><div class="stamp"><img src="assets/mascotte-poomli.png" alt=""></div><i></i><i></i><i></i><i></i><i></i></div>
+    <img class="letter-phone" src="assets/app-courrier.webp" alt="Exemple de demande de congé paternité dans Poomli">
+   </div>
+  </div>
+ </section>
+</main>
+<footer data-name="11   Essai et liens utiles"><div class="wrap">
+ <div class="closing"><h2>On prépare <em>ta semaine ?</em></h2><a href="#tarifs" class="btn">Essayer gratuitement <i class="arrow"></i></a></div>
+ <div class="bottom"><img src="assets/logo-poomli-horizontal.png" alt="Poomli, le compagnon des futurs parents"><a href="mailto:hello@poomli.fr">Contact</a><a href="https://poomli.fr/nos-expertes">Nos expertes</a><a href="https://www.instagram.com/poomli.fr">Instagram</a><a href="https://poomli.fr/mentions-legales">Mentions légales</a><a href="https://poomli.fr/cgv">CGV</a><a href="https://poomli.fr/politique-confidentialite">Confidentialité</a></div>
+</div></footer>
+<dialog id="review-detail" aria-labelledby="review-by" aria-describedby="review-text">
+ <div class="review-full">
+  <button type="button" aria-label="Fermer l’avis" autofocus>×</button>
+  <i class="stars" role="img" aria-label="5 étoiles sur 5"></i>
+  <h3 id="review-by"></h3>
+  <blockquote id="review-text"></blockquote>
+ </div>
+</dialog>
+<dialog id="cinema" aria-label="Vidéo Poomli"><button id="fermer" aria-label="Fermer">×</button><video controls playsinline></video></dialog>
+<dialog id="zoom-app" aria-label="Aperçu agrandi de l’application"><button aria-label="Fermer l’aperçu">×</button><img src="assets/app-planning-2026-10.webp" alt=""></dialog>
+<div class="poom-widget" id="poom-widget">
+  <button class="poom-launcher" id="poom-open" type="button" aria-label="Ouvrir le chat" aria-controls="poom-panel" aria-expanded="false"><img src="assets/mascotte-poomli.png" alt="" width="64" height="64"></button>
+  <section class="poom-panel" id="poom-panel" role="dialog" aria-labelledby="poom-title" aria-describedby="poom-disclaimer" hidden>
+    <header class="poom-header"><img src="assets/mascotte-poomli.png" alt="" width="40" height="40"><div><h2 id="poom-title">Poom</h2><p>Ton assistante Poomli</p></div><button class="poom-close" id="poom-close" type="button" aria-label="Fermer le chat"><span aria-hidden="true">×</span></button></header>
+    <div class="poom-content" id="poom-content" tabindex="-1">
+      <p class="poom-bubble">Salut ! Je suis Poom. Tu en es où dans ton parcours ?</p>
+      <div class="poom-choices" aria-label="Choisis ton parcours"><button type="button" data-poom-path="pregnant">Je suis enceinte</button><button type="button" data-poom-path="project">En projet bébé</button><button type="button" data-poom-path="birth">J’ai accouché</button><button type="button" data-poom-path="gift">Je cherche un cadeau</button></div>
+    </div>
+    <p class="poom-disclaimer" id="poom-disclaimer">Poom propose des réponses automatiques pour t’aider à t’organiser. Elle ne donne aucun conseil médical.</p>
+  </section>
+</div>
+
+</body></html>
