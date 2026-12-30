@@ -226,31 +226,44 @@
   const tools = produit.querySelector('#outils');
   const ages = [...tools.querySelectorAll('.life button')];
   const sets = ages.map(button => document.getElementById(button.getAttribute('aria-controls')));
-  const navigation = tools.querySelector('.tools-nav');
-  const [back, forward] = navigation.querySelectorAll('button');
-  const progress = navigation.querySelector('.tools-progress span');
+  const toolsPath = tools.querySelector('.tools-path');
+  const toolsStage = tools.querySelector('.tools-stage');
   let rail = sets.find(set => !set.hidden);
+  let ageIndex = sets.indexOf(rail), toolsTravel = 0, toolsOffset = 0, toolsFrame;
 
-  function measureRail() {
-    const max = rail.scrollWidth - rail.clientWidth;
-    navigation.hidden = max <= 1;
-    back.disabled = rail.scrollLeft <= 1;
-    forward.disabled = rail.scrollLeft >= max - 1;
-    const visible = (rail.clientWidth + Math.max(0, rail.scrollLeft)) / rail.scrollWidth;
-    progress.style.transform = 'scaleX(' + Math.min(1, visible) + ')';
+  function selectAge(index) {
+    if (ageIndex === index) return;
+    closeTools();
+    ageIndex = index;
+    rail = sets[index];
+    ages.forEach((age, i) => {
+      age.setAttribute('aria-pressed', i === index);
+      sets[i].hidden = i !== index;
+    });
+    rail.scrollLeft = 0;
+    if (!reduced.matches) rail.animate([{opacity:.55,translate:'0 8px'},{opacity:1,translate:'0 0'}],{duration:280});
   }
-  function moveCard(direction) {
-    // La dernière carte peut être alignée à droite, avec un décalage fractionnaire.
-    const left = rail.getBoundingClientRect().left;
-    const offsets = Array.from(rail.children, card => card.getBoundingClientRect().left - left);
-    if (direction < 0) offsets.reverse();
-    const distance = offsets.find(offset => direction * offset > 2);
-    if (distance !== undefined) {
-      rail.scrollBy({left:distance, behavior:reduced.matches ? 'instant' : 'smooth'});
-    }
+  function syncTools() {
+    toolsFrame = null;
+    if (!toolsTravel) return;
+    const raw = (toolsOffset - toolsPath.getBoundingClientRect().top) / toolsTravel;
+    if ((raw < 0 && ageIndex === 0) || (raw > 1 && ageIndex === ages.length - 1)) return;
+    const position = Math.min(ages.length - .0001, Math.max(0, raw * ages.length));
+    const index = Math.floor(position);
+    selectAge(index);
+    // Une courte pause avant et après le parcours des cartes de chaque étape.
+    const progress = Math.max(0, Math.min(1, ((position-index)-.15)/.7));
+    rail.scrollLeft = progress * Math.max(0, rail.scrollWidth-rail.clientWidth);
   }
-  back.addEventListener('click', () => moveCard(-1));
-  forward.addEventListener('click', () => moveCard(1));
+  function setupTools() {
+    const room = innerHeight - toolsStage.offsetHeight;
+    const pin = room >= 16 && !reduced.matches;
+    toolsOffset = Math.max(8, Math.floor(room/2));
+    toolsPath.classList.toggle('is-pinned', pin);
+    toolsPath.style.setProperty('--tools-top', toolsOffset+'px');
+    toolsTravel = pin ? toolsPath.offsetHeight - toolsStage.offsetHeight : 0;
+    syncTools();
+  }
   function expandTool(card, expanded) {
     const text = card.querySelector('.tool-text');
     const before = text.offsetHeight;
@@ -272,7 +285,6 @@
     if (next) next.focus();
   });
   sets.forEach(set => {
-    set.addEventListener('scroll', measureRail, {passive:true});
     set.addEventListener('click', e => {
       const card = e.target.closest('.tool-card');
       if (!card) return;
@@ -289,20 +301,21 @@
     });
   });
   ages.forEach((button,i) => button.addEventListener('click', () => {
-    if (rail === sets[i]) return;
-    closeTools();
-    rail = sets[i];
-    ages.forEach((age,j) => {
-      age.setAttribute('aria-pressed', i === j);
-      sets[j].hidden = i !== j;
-    });
+    selectAge(i);
     rail.scrollLeft = 0;
-    measureRail();
-    if (!reduced.matches) rail.animate([{opacity:.5,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:280});
+    if (!toolsTravel) return;
+    const top = toolsPath.getBoundingClientRect().top + scrollY - toolsOffset + (i+.08)*toolsTravel/ages.length;
+    window.scrollTo({top,behavior:'instant'});
   }));
-  const railSize = new ResizeObserver(measureRail);
-  railSize.observe(tools.querySelector('.tool-sets'));
-  measureRail();
+  const toolsSize = new ResizeObserver(setupTools);
+  toolsSize.observe(toolsStage);
+  window.addEventListener('resize', setupTools, {passive:true});
+  window.addEventListener('scroll', () => {
+    if (!toolsFrame && toolsTravel) toolsFrame = requestAnimationFrame(syncTools);
+  }, {passive:true});
+  reduced.addEventListener('change', setupTools);
+  selectAge(0);
+  setupTools();
 
   const tarifs = document.querySelector('#tarifs');
   const choix = document.querySelector('#choix');
@@ -463,58 +476,155 @@
   });
 })();
 
-// Les avis restent lisibles en entier sans JavaScript.
+// Deux rangées en boucle, sans dupliquer les avis ni leurs boutons.
 (() => {
   const section = document.querySelector('#avis-google');
-  const track = section.querySelector('.review-track');
-  const prev = section.querySelector('.review-prev');
-  const next = section.querySelector('.review-next');
-  const thumb = section.querySelector('.review-progress > div');
+  const wall = section.querySelector('.review-wall');
   const dialog = document.querySelector('#review-detail');
-  const cards = [...track.children];
+  const toggle = section.querySelector('.review-toggle');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  track.classList.add('ready');
+  const rows = [...wall.children].map((track, i) => ({
+    track, cards: [...track.children], direction: i ? 1 : -1,
+    offset: 0, target: null, step: 0, drag: null, hover: false
+  }));
+  let paused = false, inView = false, frame, lastTime;
+  const wrap = (value, size) => ((value % size) + size) % size;
 
-  function update() {
-    const max = track.scrollWidth - track.clientWidth;
-    const x = Math.max(0, Math.min(max, track.scrollLeft));
-    prev.disabled = x < 1;
-    next.disabled = x >= max - 1;
-    thumb.style.width = (100 * track.clientWidth / track.scrollWidth) + '%';
-    thumb.style.transform = 'translateX(' + (100 * x / track.clientWidth) + '%)';
+  function draw(row) {
+    const length = row.step * row.cards.length;
+    row.cards.forEach((card, i) => {
+      const x = wrap(row.offset + (i + 1) * row.step, length) - row.step;
+      card.style.transform = 'translate3d(' + (x - i * row.step) + 'px,0,0)';
+    });
   }
+
   function measure() {
-    for (const card of cards) {
-      const quote = card.querySelector('blockquote');
-      card.querySelector('button').hidden = quote.scrollHeight <= quote.clientHeight + 1;
+    rows.forEach(row => {
+      const width = row.cards[0].getBoundingClientRect().width;
+      const view = row.track.clientWidth;
+      const oldStep = row.step;
+      row.step = width + parseFloat(getComputedStyle(row.track).columnGap);
+      row.center = (view - width) / 2;
+      if (row.step !== oldStep || row.width !== view) {
+        row.width = view;
+        row.offset = row.center - (view < 740 ? 0 : row.step * (row.direction < 0 ? 1.48 : 1));
+        row.target = null;
+      }
+      row.cards.forEach(card => {
+        const text = card.querySelector('blockquote');
+        const long = text.scrollHeight > 5 * parseFloat(getComputedStyle(text).lineHeight) + 1;
+        card.classList.toggle('is-long', long);
+        card.querySelector('.review-more').hidden = !long;
+      });
+      draw(row);
+    });
+  }
+
+  function autoplay(row) {
+    return !paused && !reduce.matches && !row.hover && !row.drag &&
+      !dialog.open && !row.track.matches(':focus-visible, :has(:focus-visible)');
+  }
+  function schedule() {
+    if (!frame && inView && !document.hidden && rows.some(row => row.target !== null || autoplay(row))) {
+      frame = requestAnimationFrame(animate);
     }
-    update();
   }
-  function move(direction) {
-    const points = cards.map(c => c.offsetLeft);
-    const x = track.scrollLeft;
-    const target = direction > 0 ? points.find(p => p > x + 2) : points.reverse().find(p => p < x - 2);
-    track.scrollTo({ left: target ?? (direction > 0 ? track.scrollWidth : 0), behavior: reduce.matches ? 'instant' : 'smooth' });
+  function animate(now) {
+    const elapsed = Math.min(50, now - (lastTime || now));
+    lastTime = now;
+    frame = null;
+    for (const row of rows) {
+      if (row.target !== null) {
+        const delta = row.target - row.offset;
+        if (reduce.matches || Math.abs(delta) < .5) {
+          row.offset = row.target;
+          row.target = null;
+        } else row.offset += delta * (1 - Math.exp(-elapsed / 85));
+      } else if (autoplay(row)) {
+        row.offset += row.direction * elapsed * (row.width < 740 ? .013 : .024);
+      } else continue;
+      draw(row);
+    }
+    schedule();
   }
-  prev.addEventListener('click', () => move(-1));
-  next.addEventListener('click', () => move(1));
-  track.addEventListener('scroll', update, { passive: true });
-  track.addEventListener('keydown', e => {
-    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-    e.preventDefault();
-    move(e.key === 'ArrowLeft' ? -1 : 1);
-  });
-  track.addEventListener('click', e => {
+
+  // Les commandes manuelles amènent une carte entière au centre.
+  function move(row, direction, start = row.target ?? row.offset) {
+    const position = (row.center - start) / row.step;
+    row.target = row.center - (Math.round(position) + direction) * row.step;
+    schedule();
+  }
+  for (const row of rows) {
+    const { track } = row;
+    track.addEventListener('keydown', e => {
+      if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+      e.preventDefault();
+      track.focus({preventScroll:true});
+      move(row, e.key === 'ArrowLeft' ? -1 : 1);
+    });
+    track.addEventListener('focusin', e => {
+      const card = e.target.closest('article');
+      if (!card || !e.target.matches(':focus-visible')) return;
+      const left = card.getBoundingClientRect().left - track.getBoundingClientRect().left;
+      if (left < row.width * .07 || left + card.offsetWidth > row.width * .93) {
+        row.target = null;
+        row.offset += row.center - left;
+        draw(row);
+      }
+    });
+    track.addEventListener('focusout', () => requestAnimationFrame(schedule));
+    track.addEventListener('pointerenter', e => { row.hover = e.pointerType === 'mouse'; });
+    track.addEventListener('pointerleave', () => { row.hover = false; schedule(); });
+    track.addEventListener('pointerdown', e => {
+      if (!e.isPrimary || e.button !== 0 || e.target.closest('button')) return;
+      row.target = null;
+      row.drag = {x:e.clientX, start:row.offset};
+      track.setPointerCapture(e.pointerId);
+    });
+    track.addEventListener('pointermove', e => {
+      if (!row.drag || !e.isPrimary) return;
+      row.offset = row.drag.start + e.clientX - row.drag.x;
+      draw(row);
+    });
+    track.addEventListener('lostpointercapture', e => {
+      if (!row.drag || !e.isPrimary) return;
+      const {start} = row.drag;
+      const dx = row.offset - start;
+      row.drag = null;
+      if (Math.abs(dx) > 24) {
+        const step = Math.round(dx / row.step) || Math.sign(dx);
+        move(row, -step, start);
+      } else move(row, 0);
+    });
+  }
+
+  section.querySelector('.review-prev').onclick = () => rows.forEach(row => move(row, -1));
+  section.querySelector('.review-next').onclick = () => rows.forEach(row => move(row, 1));
+  toggle.onclick = () => {
+    paused = !paused;
+    toggle.classList.toggle('paused', paused);
+    toggle.setAttribute('aria-label', (paused ? 'Reprendre' : 'Suspendre') + ' le défilement des avis');
+    schedule();
+  };
+  wall.addEventListener('click', e => {
     const card = e.target.closest('.review-more')?.closest('article');
     if (!card) return;
-    dialog.querySelector('h3').textContent = card.querySelector('.review-author').textContent;
+    dialog.querySelector('h3').textContent = card.querySelector('strong').textContent + ' · Avis Google';
     dialog.querySelector('blockquote').textContent = card.querySelector('blockquote').textContent;
     dialog.showModal();
     dialog.scrollTop = 0;
   });
-  dialog.querySelector('button').addEventListener('click', () => dialog.close());
+  dialog.querySelector('button').onclick = () => dialog.close();
   dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
-  new ResizeObserver(measure).observe(track);
+  dialog.addEventListener('close', schedule);
+
+  wall.classList.add('ready');
+  section.querySelector('.review-actions').hidden = false;
+  toggle.hidden = reduce.matches;
+  reduce.addEventListener('change', () => { toggle.hidden = reduce.matches; schedule(); });
+  document.addEventListener('visibilitychange', schedule);
+  new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; schedule(); }).observe(wall);
+  new ResizeObserver(measure).observe(wall);
   document.fonts.ready.then(measure);
   measure();
 })();

@@ -125,6 +125,7 @@
    </div>
   </div>
   <section id="outils" data-name="Outils par étape" aria-labelledby="outils-title">
+   <div class="tools-path"><div class="tools-stage">
    <h2 id="outils-title">De l’envie de bébé <span>à ses 3 ans.<svg aria-hidden="true" viewBox="0 0 40 41" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M4 19 10 3M16 25 31 12M21 36 37 33"/></svg></span></h2>
    <div class="life" role="group" aria-label="Étapes de la parentalité">
     <button type="button" aria-pressed="false" aria-controls="outils-projet"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3" /><path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4" /><path d="M5 21h14" /></svg></span>Projet bébé</button>
@@ -332,13 +333,9 @@
     </div>
    </div>
    <div class="tools-footer">
-    <div class="tools-nav">
-     <div class="tools-progress" aria-hidden="true"><span></span></div>
-     <button type="button" aria-label="Outil précédent" disabled><i class="arrow"></i></button>
-     <button type="button" aria-label="Outil suivant"><i class="arrow"></i></button>
-    </div>
     <a class="btn" href="#tarifs">Essayer Poomli gratuitement <i class="arrow"></i></a>
    </div>
+   </div></div>
   </section>
  </section>
  <section class="reviews" id="avis" data-name="04   Témoignages vidéo"><div class="wrap space">
@@ -365,104 +362,106 @@
  </div></section>
 
  <section id="avis-google" class="written" aria-labelledby="review-title" aria-roledescription="carrousel" data-name="04b   Avis écrits des parents">
-  <div class="wrap">
-   <div class="review-heading">
+  <div class="review-heading wrap">
     <h2 id="review-title">Les parents en parlent <em>mieux que nous.</em></h2>
     <a class="review-rating" href="https://www.google.com/maps/place/?cid=4495282223775132050" target="_blank" rel="noopener noreferrer"><i class="stars" aria-hidden="true"></i>5 étoiles sur Google</a>
    </div>
-   <div class="review-track" id="review-track" tabindex="0" role="group" aria-label="Avis Google des parents">
+  <div class="review-wall" id="review-wall">
+   <div class="review-track" tabindex="0" role="group" aria-label="Avis des parents, rangée 1 sur 2">
     <article class="review-card" aria-label="Avis de Kévin">
      <i class="stars" role="img" aria-label="5 étoiles sur 5"></i>
      <blockquote>Meilleure appli pour les femmes enceintes. J'ai offert poomli en cadeau a ma femme et grâce à ça elle est vit sereinement se grossesse.</blockquote>
      <button type="button" class="review-more" aria-haspopup="dialog" aria-controls="review-detail" aria-label="Lire la suite de l’avis de Kévin" hidden>Lire la suite</button>
-     <div class="review-author"><strong>Kévin</strong>, papa, a offert Poomli à sa femme · Avis Google</div>
+     <div class="review-author"><span class="review-avatar" aria-hidden="true">K</span><div><strong>Kévin</strong><span>Papa · Avis Google</span></div></div>
     </article>
     <article class="review-card" aria-label="Avis de Marion">
      <i class="stars" role="img" aria-label="5 étoiles sur 5"></i>
      <blockquote>C'est une application d'accompagnement à la grossesse facile et claire à utiliser : on y retrouve tout ce dont on a besoin pour avancer sereinement dans la grossesse. En un clic on a la réponse à notre interrogation et on est vite rassuré. Le planning semaine par semaine ainsi que tous les outils et guides mis en place sont très utiles.</blockquote>
      <button type="button" class="review-more" aria-haspopup="dialog" aria-controls="review-detail" aria-label="Lire la suite de l’avis de Marion" hidden>Lire la suite</button>
-     <div class="review-author"><strong>Marion</strong>, future maman · Avis Google</div>
+     <div class="review-author"><span class="review-avatar" aria-hidden="true">M</span><div><strong>Marion</strong><span>Future maman · Avis Google</span></div></div>
     </article>
     <article class="review-card" aria-label="Avis de Laura">
      <i class="stars" role="img" aria-label="5 étoiles sur 5"></i>
      <blockquote>Poomli est devenue ma bible depuis que je suis enceinte, j’étais vraiment perdue dans la masse d’informations et l’appli nous aide au quotidien à nous organiser mon conjoint et moi. Tout est regroupé en seul endroit, ce qui est beaucoup plus pratique (tâches à faire, liste de naissance, jeu de pronostic pour les proches etc). Il y a également toutes les listes (valise maternité…) et guides (accouchement, allaitement) que j’utilise quotidiennement en ce moment ! L’appli est vraiment complète</blockquote>
      <button type="button" class="review-more" aria-haspopup="dialog" aria-controls="review-detail" aria-label="Lire la suite de l’avis de Laura" hidden>Lire la suite</button>
-     <div class="review-author"><strong>Laura</strong>, future maman · Avis Google</div>
+     <div class="review-author"><span class="review-avatar" aria-hidden="true">L</span><div><strong>Laura</strong><span>Future maman · Avis Google</span></div></div>
     </article>
     <article class="review-card" aria-label="Avis de Hugo">
      <i class="stars" role="img" aria-label="5 étoiles sur 5"></i>
      <blockquote>Offert en cadeau à ma femme, ça nous a bien simplifié la vie. Je poste rarement des commentaires mais là je veux recommander ça à tous les nouveaux Papa et toutes les nouvelles Maman !</blockquote>
      <button type="button" class="review-more" aria-haspopup="dialog" aria-controls="review-detail" aria-label="Lire la suite de l’avis de Hugo" hidden>Lire la suite</button>
-     <div class="review-author"><strong>Hugo</strong>, futur papa · Avis Google</div>
+     <div class="review-author"><span class="review-avatar" aria-hidden="true">H</span><div><strong>Hugo</strong><span>Futur papa · Avis Google</span></div></div>
     </article>
     <article class="review-card" aria-label="Avis de Julie">
      <i class="stars" role="img" aria-label="5 étoiles sur 5"></i>
      <blockquote>L'outil idéal pour préparer et vivre sa grossesse sereinement. J'adore les to-do lists à cocher : je sais toujours quoi faire et quand, et c'est super satisfaisant de voir les tâches avancer ! J'aime aussi suivre semaine après semaine l'évolution de bébé et les changements côté maman. Tout est au même endroit, c'est simple et rassurant. Je recommande à toutes les futures mamans ! 🤰💛</blockquote>
      <button type="button" class="review-more" aria-haspopup="dialog" aria-controls="review-detail" aria-label="Lire la suite de l’avis de Julie" hidden>Lire la suite</button>
-     <div class="review-author"><strong>Julie</strong>, future maman · Avis Google</div>
+     <div class="review-author"><span class="review-avatar" aria-hidden="true">J</span><div><strong>Julie</strong><span>Future maman · Avis Google</span></div></div>
     </article>
     <article class="review-card" aria-label="Avis de Mélissa">
      <i class="stars" role="img" aria-label="5 étoiles sur 5"></i>
      <blockquote>Je recommande Poomli les yeux fermés. Le site est vraiment utile, bien pensé et aide énormément à trouver des réponses aux questions qu'on peut se poser. On sent qu'il y a un vrai travail derrière et de la bienveillance dans la façon dont tout est présenté. Merci pour cette découverte, ça m'a beaucoup aidée et rassurée.</blockquote>
      <button type="button" class="review-more" aria-haspopup="dialog" aria-controls="review-detail" aria-label="Lire la suite de l’avis de Mélissa" hidden>Lire la suite</button>
-     <div class="review-author"><strong>Mélissa</strong>, future maman · Avis Google</div>
+     <div class="review-author"><span class="review-avatar" aria-hidden="true">M</span><div><strong>Mélissa</strong><span>Future maman · Avis Google</span></div></div>
     </article>
     <article class="review-card" aria-label="Avis de Estelle">
      <i class="stars" role="img" aria-label="5 étoiles sur 5"></i>
      <blockquote>Une superbe expérience ! Enfin un endroit où l'on trouve ce que l'on a besoin ! Personnellement j'avais 3 ou 4 applications de grossesse différentes pour suivre l'évolution de celle-ci et puis j'ai découvert Poomli où y'a absolument TOUT ! Une to do liste quotidienne, des rappels importants, un mode co parent, des pré-courriers administratifs (fini la prise de tête). Bref je recommande fortement</blockquote>
      <button type="button" class="review-more" aria-haspopup="dialog" aria-controls="review-detail" aria-label="Lire la suite de l’avis de Estelle" hidden>Lire la suite</button>
-     <div class="review-author"><strong>Estelle</strong>, future maman · Avis Google</div>
+     <div class="review-author"><span class="review-avatar" aria-hidden="true">E</span><div><strong>Estelle</strong><span>Future maman · Avis Google</span></div></div>
     </article>
+   </div>
+   <div class="review-track" tabindex="0" role="group" aria-label="Avis des parents, rangée 2 sur 2">
     <article class="review-card" aria-label="Avis de Anaïs">
      <i class="stars" role="img" aria-label="5 étoiles sur 5"></i>
      <blockquote>POOMLI un véritable bijou pour l'organisation quotidienne, moins de stress tout est pensé pour nous aider à vivre notre grossesse sereinement, des conseils et des tips pour gérer le quotidien. Des to do list, Des rappels, le CO parent est bien présent dans l'aventure il peut participer aux tâches, une application ou l'on pense aussi à lui, le top. Des aides pour tous les jours (courrier, congé maternité...) Je recommande +++</blockquote>
      <button type="button" class="review-more" aria-haspopup="dialog" aria-controls="review-detail" aria-label="Lire la suite de l’avis de Anaïs" hidden>Lire la suite</button>
-     <div class="review-author"><strong>Anaïs</strong>, future maman · Avis Google</div>
+     <div class="review-author"><span class="review-avatar" aria-hidden="true">A</span><div><strong>Anaïs</strong><span>Future maman · Avis Google</span></div></div>
     </article>
     <article class="review-card" aria-label="Avis de Thibault">
      <i class="stars" role="img" aria-label="5 étoiles sur 5"></i>
      <blockquote>Un cadeau qui a vraiment fait plaisir à ma sœur ! Elle en est ravie ! Merci Poomli. Une créatrice vraiment présente et à l'écoute</blockquote>
      <button type="button" class="review-more" aria-haspopup="dialog" aria-controls="review-detail" aria-label="Lire la suite de l’avis de Thibault" hidden>Lire la suite</button>
-     <div class="review-author"><strong>Thibault</strong>, a offert Poomli à sa sœur · Avis Google</div>
+     <div class="review-author"><span class="review-avatar" aria-hidden="true">T</span><div><strong>Thibault</strong><span>A offert Poomli à sa sœur · Avis Google</span></div></div>
     </article>
     <article class="review-card" aria-label="Avis de Mathilde C.">
      <i class="stars" role="img" aria-label="5 étoiles sur 5"></i>
      <blockquote>Meilleure application pour organiser la grossesse l'arrivée de bébé et même après la naissance. C'est pas compliqué le baby planner de Poomli rassemble toutes les fonctionnalités utiles : la liste le trousseau les rdv le suivi médical le suivi de la taille de bébé les rdv ... c'est sans fin Gaelle a pensé à tout et tout est accessible au même endroit ! L'outil qui t'enlève ta charge mentale direct !</blockquote>
      <button type="button" class="review-more" aria-haspopup="dialog" aria-controls="review-detail" aria-label="Lire la suite de l’avis de Mathilde C." hidden>Lire la suite</button>
-     <div class="review-author"><strong>Mathilde C.</strong>, future maman · Avis Google</div>
+     <div class="review-author"><span class="review-avatar" aria-hidden="true">M</span><div><strong>Mathilde C.</strong><span>Future maman · Avis Google</span></div></div>
     </article>
     <article class="review-card" aria-label="Avis de Sandy">
      <i class="stars" role="img" aria-label="5 étoiles sur 5"></i>
      <blockquote>Un vrai outil utile, clair et bien pensé. De la conception au post-partum, nous avons tout ce dont on a besoin pour se sentir plus serein, moins stressé. Un vrai bijou !</blockquote>
      <button type="button" class="review-more" aria-haspopup="dialog" aria-controls="review-detail" aria-label="Lire la suite de l’avis de Sandy" hidden>Lire la suite</button>
-     <div class="review-author"><strong>Sandy</strong>, future maman · Avis Google</div>
+     <div class="review-author"><span class="review-avatar" aria-hidden="true">S</span><div><strong>Sandy</strong><span>Future maman · Avis Google</span></div></div>
     </article>
     <article class="review-card" aria-label="Avis de Pauline">
      <i class="stars" role="img" aria-label="5 étoiles sur 5"></i>
      <blockquote>Super App, merci à la créatrice de nous aider dans ces étapes de transitions de vie !</blockquote>
      <button type="button" class="review-more" aria-haspopup="dialog" aria-controls="review-detail" aria-label="Lire la suite de l’avis de Pauline" hidden>Lire la suite</button>
-     <div class="review-author"><strong>Pauline</strong>, future maman · Avis Google</div>
+     <div class="review-author"><span class="review-avatar" aria-hidden="true">P</span><div><strong>Pauline</strong><span>Future maman · Avis Google</span></div></div>
     </article>
     <article class="review-card" aria-label="Avis de Aurore">
      <i class="stars" role="img" aria-label="5 étoiles sur 5"></i>
      <blockquote>Site clair et pratique, à recommander à toutes les futures mamans.</blockquote>
      <button type="button" class="review-more" aria-haspopup="dialog" aria-controls="review-detail" aria-label="Lire la suite de l’avis de Aurore" hidden>Lire la suite</button>
-     <div class="review-author"><strong>Aurore</strong>, future maman · Avis Google</div>
+     <div class="review-author"><span class="review-avatar" aria-hidden="true">A</span><div><strong>Aurore</strong><span>Future maman · Avis Google</span></div></div>
     </article>
     <article class="review-card" aria-label="Avis de Mathilde">
      <i class="stars" role="img" aria-label="5 étoiles sur 5"></i>
      <blockquote>J'ai découvert Poomli pendant ma grossesse et honnêtement, c'est le genre d'outil qui enlève énormément de charge mentale aux futurs parents. Le site accompagne vraiment pas à pas dans la préparation de l'arrivée de bébé. Le calendrier de grossesse est très bien pensé : il détaille les démarches, les achats utiles, les rendez-vous importants et les tâches à anticiper semaines après semaines. J'ai aussi beaucoup apprécié l'aide proposée pour construire le projet de naissance. C'est rassurant d'avoir un support structuré pour réfléchir à ses envies et préparer ce moment sereinement. L'outil est pensé pour les vrais besoins des parents, avec une approche pratique et personnalisée avec un questionnaire personnalisé. Je recommande à 100% !</blockquote>
      <button type="button" class="review-more" aria-haspopup="dialog" aria-controls="review-detail" aria-label="Lire la suite de l’avis de Mathilde" hidden>Lire la suite</button>
-     <div class="review-author"><strong>Mathilde</strong>, future maman · Avis Google</div>
+     <div class="review-author"><span class="review-avatar" aria-hidden="true">M</span><div><strong>Mathilde</strong><span>Future maman · Avis Google</span></div></div>
     </article>
    </div>
-   <div class="review-progress" aria-hidden="true"><div></div></div>
-   <div class="review-bottom">
-    <div class="review-actions">
-     <button class="review-prev" aria-label="Avis précédent" aria-controls="review-track" type="button"><i class="arrow"></i></button>
-     <button class="review-next" aria-label="Avis suivant" aria-controls="review-track" type="button"><i class="arrow"></i></button>
-    </div>
-   </div>
+  </div>
+  <div class="review-actions" hidden>
+   <button class="review-prev" aria-label="Avis précédents" aria-controls="review-wall" type="button"><i class="arrow"></i></button>
+   <button class="review-toggle" aria-label="Suspendre le défilement des avis" aria-controls="review-wall" type="button">
+    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3h3v14H5zM12 3h3v14h-3z"/><path d="M5 3l12 7-12 7z"/></svg>
+   </button>
+   <button class="review-next" aria-label="Avis suivants" aria-controls="review-wall" type="button"><i class="arrow"></i></button>
   </div>
  </section>
  <section id="tarifs" class="wrap space pricing" data-name="06   Choix de la formule" aria-labelledby="tarifs-title">
@@ -530,13 +529,7 @@
    <a href="https://poomli.fr/carte-etape"><div class="drawing"><svg width="200" height="160" viewBox="0 0 200 160" aria-hidden="true" fill="none" stroke="#483823" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"><g transform="rotate(-15 100 80)"><rect x="35" y="18" width="93" height="112" rx="10" fill="#efba50"/><path d="M48 33h67v81H48z" stroke-dasharray="3 5"/></g><g transform="rotate(11 115 80)"><rect x="74" y="26" width="94" height="115" rx="10" fill="#fffdf7"/><circle cx="121" cy="78" r="20" fill="#ffda71"/><path d="M121 48v-5m0 65v5m-30-35h-5m65 0h5m-57-22-4-4m48 48 4 4m-48-4-4 4m48-48 4-4M113 76v2m16-2v2m-13 6q5 6 10 0M101 125h40"/></g></svg></div><h3>Les cartes étapes <i class="arrow"></i></h3><p>Crée tes cartes à imprimer pour les premières photos de bébé.</p></a>
   </div>
  </section>
- <section class="founder" data-name="09   L’histoire de Gaëlle"><div class="wrap founder-box">
-  <img src="assets/gaelle-bebe.jpeg" alt="Gaëlle, fondatrice de Poomli, et son bébé"><div>
-  <h2>« J’ai vécu exactement ce que tu vis. <em>Alors j’ai créé Poomli.</em> »</h2>
-  <p><span class="signature">Gaëlle</span>, maman et fondatrice de Poomli</p>
-  <a class="link" href="https://poomli.fr/a-propos">Découvrir l’histoire de Gaëlle <i class="arrow"></i></a></div>
- </div></section>
- <section class="wrap space faq" id="faq" data-name="10   Questions fréquentes">
+ <section class="wrap space faq" id="faq" data-name="09   Questions fréquentes">
   <div><h2>Tes questions, nos réponses.</h2></div>
   <div class="questions">
    <details open><summary>Je suis déjà enceinte. Je peux commencer maintenant ?<i class="plus"></i></summary><p>Oui, même si tu es déjà au troisième trimestre. Indique où tu en es pour retrouver les prochaines étapes dans ton planning.</p></details>
@@ -546,6 +539,12 @@
    <details><summary>Que se passe-t-il après les 7 jours ?<i class="plus"></i></summary><p>Si tu continues, la formule choisie devient payante à la fin de l’essai. Pour éviter le premier prélèvement, résilie en ligne avant la fin des 7 jours.</p></details>
   </div>
  </section>
+ <section class="founder" data-name="10   L’histoire de Gaëlle"><div class="wrap founder-box">
+  <img src="assets/gaelle-bebe.jpeg" alt="Gaëlle, fondatrice de Poomli, et son bébé"><div>
+  <h2>« J’ai vécu exactement ce que tu vis. <em>Alors j’ai créé Poomli.</em> »</h2>
+  <p><span class="signature">Gaëlle</span>, maman et fondatrice de Poomli</p>
+  <a class="link" href="https://poomli.fr/a-propos">Découvrir l’histoire de Gaëlle <i class="arrow"></i></a></div>
+ </div></section>
  <section class="letters" data-name="10b   Modèles de courriers">
   <div class="wrap letters-in">
    <div class="letter-copy">
