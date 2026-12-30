@@ -232,114 +232,121 @@
   let ageIndex = sets.indexOf(rail), toolsTravel = 0, toolsOffset = 0, toolsFrame;
 
   const timeline = tools.querySelector('.life');
-  let lastStop = -1;
-  let transition;
+  let fade, settleTimer, lastTime, targetLeft, targetProgress;
+  let progress = 0, distance = 0, stride = 0, currentLeft = 0;
 
-  // Préparer les photos à l’approche de la section, après les médias de la hero.
+  // Décoder en amont pour que le changement d’étape ne dépende pas du chargement.
   const preparePhotos = new IntersectionObserver(([entry], observer) => {
     if (!entry.isIntersecting) return;
     observer.disconnect();
-    for (const photo of tools.querySelectorAll('.tool-card img')) photo.loading = 'eager';
-  }, {rootMargin:'700px 0px'});
+    for (const photo of tools.querySelectorAll('.tool-card img')) {
+      photo.loading = 'eager';
+      photo.decode().catch(() => {});
+    }
+  }, {rootMargin:'1100px 0px'});
   preparePhotos.observe(tools);
 
-  function alignMarker() {
-    const active = ages[ageIndex];
-    const target = mobile.matches ? active.querySelector('span') : active;
-    const rect = target.getBoundingClientRect();
-    const box = timeline.getBoundingClientRect();
-    timeline.style.setProperty('--marker-x', (rect.left - box.left) + 'px');
-    timeline.style.setProperty('--marker-y', (rect.top - box.top) + 'px');
-    timeline.style.setProperty('--marker-w', rect.width + 'px');
-    timeline.style.setProperty('--marker-h', rect.height + 'px');
-    timeline.classList.add('has-marker');
+  function measureRail() {
+    distance = rail.scrollWidth - rail.clientWidth;
+    stride = rail.children[1].offsetLeft - rail.children[0].offsetLeft;
   }
 
-  function endTransition() {
-    if (!transition) return;
-    clearTimeout(transition.timeout);
-    transition.previous.classList.remove('leaving');
-    transition.fade?.cancel();
-    transition = null;
-  }
-
-  // L'ancienne rangée reste en surimpression le temps de décoder les photos visibles.
-  function revealAge(previous, current, direction) {
-    const change = {previous};
-    transition = change;
-    const reveal = () => {
-      if (change !== transition || change.fade) return;
-      clearTimeout(change.timeout);
-      change.fade = previous.animate([{opacity:1},{opacity:0}], {duration:380,easing:'ease-in-out',fill:'forwards'});
-      change.fade.onfinish = () => { if (transition === change) endTransition(); };
-      current.style.setProperty('--entry-y', direction * 13 + 'px');
-      current.classList.add('arriving');
-    };
-    const bounds = current.getBoundingClientRect();
-    const photos = [...current.querySelectorAll('img')].filter(photo => {
-      const rect = photo.getBoundingClientRect();
-      return rect.right > bounds.left && rect.left < bounds.right;
-    });
-    change.timeout = setTimeout(reveal, 450);
-    Promise.allSettled(photos.map(photo => photo.decode())).then(reveal);
-  }
-
-  function selectAge(index, progress = 0) {
-    const changed = index !== ageIndex;
+  function selectAge(index) {
+    if (index === ageIndex) return;
+    fade?.cancel();
+    closeTools();
     const previous = rail;
-    const direction = Math.sign(index - ageIndex);
-    const animate = changed && !reduced.matches;
-    if (changed) {
-      endTransition();
-      closeTools();
-      previous.classList.remove('arriving');
-      previous.classList.toggle('leaving', animate);
-      ageIndex = index;
-      rail = sets[index];
-      ages.forEach((age, i) => {
-        age.setAttribute('aria-pressed', i === index);
-        sets[i].hidden = i !== index;
-        sets[i].inert = i !== index;
-      });
-      alignMarker();
-    }
-
-    // Viser chaque position une seule fois pour ne pas relancer le glissement à chaque pixel.
-    const max = rail.scrollWidth - rail.clientWidth;
-    const step = rail.firstElementChild.getBoundingClientRect().width + parseFloat(getComputedStyle(rail).columnGap);
-    const stops = Math.ceil(Math.max(0, max - 1) / step);
-    const stop = Math.round(progress * stops);
-    if (!changed && stop === lastStop) return;
-    lastStop = stop;
-    rail.scrollTo({
-      left: Math.min(max, stop * step),
-      behavior: changed || reduced.matches ? 'instant' : 'smooth'
+    ageIndex = index;
+    rail = sets[index];
+    ages.forEach((age, i) => {
+      age.setAttribute('aria-pressed', i === index);
+      if (i === index) age.setAttribute('aria-current', 'step');
+      else age.removeAttribute('aria-current');
+      age.classList.toggle('passed', i < index);
+      sets[i].classList.remove('leaving', 'arriving');
+      sets[i].hidden = sets[i].inert = i !== index;
     });
-    if (animate) revealAge(previous, rail, direction);
+    if (!reduced.matches) {
+      previous.classList.add('leaving');
+      rail.classList.add('arriving');
+      fade = previous.animate({opacity:[1,0]}, {duration:280,easing:'ease-in-out'});
+      fade.onfinish = () => previous.classList.remove('leaving');
+    }
+    measureRail();
   }
+
+  function stopRail() {
+    clearTimeout(settleTimer);
+    cancelAnimationFrame(toolsFrame);
+    toolsFrame = lastTime = 0;
+  }
+
+  // Un seul mouvement pour la frise et les cartes, indépendant de la fréquence de l’écran.
+  function moveRail(time) {
+    const dt = lastTime ? Math.min(time - lastTime, 50) : 16;
+    lastTime = time;
+    const ease = 1 - Math.exp(-dt / 65);
+    const dx = targetLeft - currentLeft;
+    const dp = targetProgress - progress;
+    const done = Math.abs(dx) < .5 && Math.abs(dp) < .001;
+    progress = done ? targetProgress : progress + dp * ease;
+    timeline.style.setProperty('--journey', progress);
+    currentLeft = done ? targetLeft : currentLeft + dx * ease;
+    rail.scrollLeft = currentLeft;
+    if (done) toolsFrame = lastTime = 0;
+    else toolsFrame = requestAnimationFrame(moveRail);
+  }
+
+  function showPosition(position) {
+    const index = Math.min(ages.length - 1, Math.floor(position));
+    const changed = index !== ageIndex;
+    selectAge(index);
+    const fraction = position - index;
+    const travelFraction = Math.min(1, Math.max(0, (fraction - .12) / .76));
+    targetProgress = Math.min(1, (index + Math.max(0, (fraction - .08) / .92)) / (ages.length - 1));
+    targetLeft = travelFraction * distance;
+    // En remontant, retrouver la fin de la rangée précédente dès le début du fondu.
+    if (changed || reduced.matches) {
+      currentLeft = targetLeft;
+      rail.scrollLeft = currentLeft;
+    } else if (!toolsFrame) currentLeft = rail.scrollLeft;
+    clearTimeout(settleTimer);
+    if (distance && travelFraction > 0 && travelFraction < 1) {
+      // Ne recadrer une carte qu’une fois le défilement terminé.
+      settleTimer = setTimeout(() => {
+        const next = Math.min(distance, Math.ceil(targetLeft / stride) * stride);
+        const prev = Math.floor(targetLeft / stride) * stride;
+        targetLeft = targetLeft - prev < next - targetLeft ? prev : next;
+        if (!toolsFrame) toolsFrame = requestAnimationFrame(moveRail);
+      }, 150);
+    }
+    if (reduced.matches) {
+      progress = targetProgress;
+      timeline.style.setProperty('--journey', progress);
+    } else if (!toolsFrame) toolsFrame = requestAnimationFrame(moveRail);
+  }
+
   function syncTools() {
-    toolsFrame = null;
     if (!toolsTravel) return;
     const raw = (toolsOffset - toolsPath.getBoundingClientRect().top) / toolsTravel;
-    if ((raw < 0 && ageIndex === 0) || (raw > 1 && ageIndex === ages.length - 1)) return;
-    const position = Math.min(ages.length - .0001, Math.max(0, raw * ages.length));
-    const index = Math.floor(position);
-    // Une courte pause avant et après le parcours des cartes de chaque étape.
-    const progress = Math.max(0, Math.min(1, ((position-index)-.15)/.7));
-    selectAge(index, progress);
+    if ((raw < 0 && ageIndex === 0 && !targetProgress) ||
+        (raw > 1 && ageIndex === ages.length - 1 && targetLeft === distance)) return;
+    showPosition(Math.max(0, Math.min(1, raw)) * ages.length);
   }
+
   function setupTools() {
-    if (reduced.matches) endTransition();
-    alignMarker();
-    lastStop = -1;
+    stopRail();
     const room = innerHeight - toolsStage.offsetHeight;
     const pin = room >= 16 && !reduced.matches;
     toolsOffset = Math.max(8, Math.floor(room/2));
     toolsPath.classList.toggle('is-pinned', pin);
     toolsPath.style.setProperty('--tools-top', toolsOffset+'px');
     toolsTravel = pin ? toolsPath.offsetHeight - toolsStage.offsetHeight : 0;
-    syncTools();
+    measureRail();
+    if (pin) syncTools();
+    else showPosition(ageIndex);
   }
+
   function expandTool(card, expanded) {
     const text = card.querySelector('.tool-text');
     const before = text.offsetHeight;
@@ -376,21 +383,24 @@
       }
     });
   });
+  // Laisser la main au balayage natif et à la navigation clavier.
+  const rows = tools.querySelector('.tool-sets');
+  rows.addEventListener('pointerdown', stopRail, {passive:true});
+  rows.addEventListener('focusin', stopRail);
+  rows.addEventListener('wheel', event => {
+    if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) stopRail();
+  }, {passive:true});
   ages.forEach((button,i) => button.addEventListener('click', () => {
-    lastStop = -1;
-    selectAge(i);
+    showPosition(i);
     if (!toolsTravel) return;
-    const top = toolsPath.getBoundingClientRect().top + scrollY - toolsOffset + (i+.08)*toolsTravel/ages.length;
+    const top = toolsPath.getBoundingClientRect().top + scrollY - toolsOffset + (i+.06)*toolsTravel/ages.length;
     window.scrollTo({top,behavior:'instant'});
   }));
   const toolsSize = new ResizeObserver(setupTools);
   toolsSize.observe(toolsStage);
   window.addEventListener('resize', setupTools, {passive:true});
-  window.addEventListener('scroll', () => {
-    if (!toolsFrame && toolsTravel) toolsFrame = requestAnimationFrame(syncTools);
-  }, {passive:true});
+  window.addEventListener('scroll', syncTools, {passive:true});
   reduced.addEventListener('change', setupTools);
-  document.fonts.ready.then(alignMarker);
   setupTools();
 
   const tarifs = document.querySelector('#tarifs');
