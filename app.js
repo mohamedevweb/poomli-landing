@@ -222,40 +222,29 @@
     if (!frame && travel) frame = requestAnimationFrame(sync);
   }, {passive:true});
 
-  // Chaque étape conserve ses propres cartes. Le défilement tactile reste natif.
+  // Les photos se remplacent dans des cadres fixes, sans défilement latéral résiduel.
   const tools = produit.querySelector('#outils');
-  const ages = [...tools.querySelectorAll('.life button')];
+  const timeline = tools.querySelector('.life');
+  const ages = [...timeline.querySelectorAll('button')];
   const sets = ages.map(button => document.getElementById(button.getAttribute('aria-controls')));
   const toolsPath = tools.querySelector('.tools-path');
   const toolsStage = tools.querySelector('.tools-stage');
-  let rail = sets.find(set => !set.hidden);
-  let ageIndex = sets.indexOf(rail), toolsTravel = 0, toolsOffset = 0, toolsFrame;
+  const rows = tools.querySelector('.tool-sets');
+  let ageIndex = 0, rail = sets[0], toolsTravel = 0, toolsOffset = 0;
+  let columns = 0, pageIndex = -1, currentCards = [], pendingPage, fade;
+  const pageCount = i => Math.ceil(sets[i].children.length / columns);
 
-  const timeline = tools.querySelector('.life');
-  let fade, settleTimer, lastTime, targetLeft, targetProgress;
-  let progress = 0, distance = 0, stride = 0, currentLeft = 0;
-
-  // Décoder en amont pour que le changement d’étape ne dépende pas du chargement.
   const preparePhotos = new IntersectionObserver(([entry], observer) => {
     if (!entry.isIntersecting) return;
     observer.disconnect();
-    for (const photo of tools.querySelectorAll('.tool-card img')) {
+    for (const photo of rows.querySelectorAll('img')) {
       photo.loading = 'eager';
       photo.decode().catch(() => {});
     }
   }, {rootMargin:'1100px 0px'});
   preparePhotos.observe(tools);
 
-  function measureRail() {
-    distance = rail.scrollWidth - rail.clientWidth;
-    stride = rail.children[1].offsetLeft - rail.children[0].offsetLeft;
-  }
-
   function selectAge(index) {
-    if (index === ageIndex) return;
-    fade?.cancel();
-    closeTools();
-    const previous = rail;
     ageIndex = index;
     rail = sets[index];
     ages.forEach((age, i) => {
@@ -263,88 +252,101 @@
       if (i === index) age.setAttribute('aria-current', 'step');
       else age.removeAttribute('aria-current');
       age.classList.toggle('passed', i < index);
-      sets[i].classList.remove('leaving', 'arriving');
       sets[i].hidden = sets[i].inert = i !== index;
     });
-    if (!reduced.matches) {
-      previous.classList.add('leaving');
-      rail.classList.add('arriving');
-      fade = previous.animate({opacity:[1,0]}, {duration:280,easing:'ease-in-out'});
-      fade.onfinish = () => previous.classList.remove('leaving');
+  }
+
+  function displayPage(index, page) {
+    // Si le geste s’accélère, finir le fondu en cours puis rejoindre la dernière demande.
+    if (fade) {
+      pendingPage = [index, page];
+      return;
     }
-    measureRail();
-  }
-
-  function stopRail() {
-    clearTimeout(settleTimer);
-    cancelAnimationFrame(toolsFrame);
-    toolsFrame = lastTime = 0;
-  }
-
-  // Un seul mouvement pour la frise et les cartes, indépendant de la fréquence de l’écran.
-  function moveRail(time) {
-    const dt = lastTime ? Math.min(time - lastTime, 50) : 16;
-    lastTime = time;
-    const ease = 1 - Math.exp(-dt / 65);
-    const dx = targetLeft - currentLeft;
-    const dp = targetProgress - progress;
-    const done = Math.abs(dx) < .5 && Math.abs(dp) < .001;
-    progress = done ? targetProgress : progress + dp * ease;
-    timeline.style.setProperty('--journey', progress);
-    currentLeft = done ? targetLeft : currentLeft + dx * ease;
-    rail.scrollLeft = currentLeft;
-    if (done) toolsFrame = lastTime = 0;
-    else toolsFrame = requestAnimationFrame(moveRail);
-  }
-
-  function showPosition(position) {
-    const index = Math.min(ages.length - 1, Math.floor(position));
-    const changed = index !== ageIndex;
-    selectAge(index);
-    const fraction = position - index;
-    const travelFraction = Math.min(1, Math.max(0, (fraction - .12) / .76));
-    targetProgress = Math.min(1, (index + Math.max(0, (fraction - .08) / .92)) / (ages.length - 1));
-    targetLeft = travelFraction * distance;
-    // En remontant, retrouver la fin de la rangée précédente dès le début du fondu.
-    if (changed || reduced.matches) {
-      currentLeft = targetLeft;
-      rail.scrollLeft = currentLeft;
-    } else if (!toolsFrame) currentLeft = rail.scrollLeft;
-    clearTimeout(settleTimer);
-    if (distance && travelFraction > 0 && travelFraction < 1) {
-      // Ne recadrer une carte qu’une fois le défilement terminé.
-      settleTimer = setTimeout(() => {
-        const next = Math.min(distance, Math.ceil(targetLeft / stride) * stride);
-        const prev = Math.floor(targetLeft / stride) * stride;
-        targetLeft = targetLeft - prev < next - targetLeft ? prev : next;
-        if (!toolsFrame) toolsFrame = requestAnimationFrame(moveRail);
-      }, 150);
+    if (ageIndex === index && pageIndex === page) return;
+    closeTools();
+    const previous = currentCards;
+    if (ageIndex !== index) selectAge(index);
+    pageIndex = page;
+    currentCards = [...rail.children].slice(page * columns, (page + 1) * columns);
+    currentCards.forEach(card => card.classList.add('shown'));
+    if (!previous.length) return;
+    const duration = 360;
+    const timing = {duration, easing:'ease-in-out', fill:'forwards'};
+    for (const card of previous) {
+      card.inert = true;
+      card.classList.add('leaving');
+      fade = card.animate({opacity:[1, 0]}, timing);
     }
-    if (reduced.matches) {
-      progress = targetProgress;
-      timeline.style.setProperty('--journey', progress);
-    } else if (!toolsFrame) toolsFrame = requestAnimationFrame(moveRail);
+    fade.onfinish = () => {
+      for (const card of previous) {
+        card.classList.remove('shown','leaving');
+        card.inert = false;
+        card.getAnimations().forEach(animation => animation.cancel());
+      }
+      fade = null;
+      if (pendingPage) {
+        const next = pendingPage;
+        pendingPage = null;
+        displayPage(...next);
+      }
+    };
   }
 
   function syncTools() {
     if (!toolsTravel) return;
     const raw = (toolsOffset - toolsPath.getBoundingClientRect().top) / toolsTravel;
-    if ((raw < 0 && ageIndex === 0 && !targetProgress) ||
-        (raw > 1 && ageIndex === ages.length - 1 && targetLeft === distance)) return;
-    showPosition(Math.max(0, Math.min(1, raw)) * ages.length);
+    const position = Math.max(0, Math.min(1, raw)) * ages.length;
+    const index = Math.min(ages.length - 1, Math.floor(position));
+    const fraction = position - index;
+    const count = pageCount(index);
+    const page = Math.min(count - 1, Math.floor(fraction * count));
+    const progress = Math.min(1, position / (ages.length - 1));
+    timeline.style.setProperty('--journey', progress);
+    displayPage(index, page);
   }
 
   function setupTools() {
-    stopRail();
     const room = innerHeight - toolsStage.offsetHeight;
     const pin = room >= 16 && !reduced.matches;
+    const nextColumns = pin ? (mobile.matches ? 1 : 3) : 0;
+    if (columns !== nextColumns) {
+      pendingPage = fade = null;
+      rows.querySelectorAll('.shown').forEach(card => {
+        card.getAnimations().forEach(animation => animation.cancel());
+        card.classList.remove('shown','leaving');
+        card.inert = false;
+      });
+      currentCards = [];
+      pageIndex = -1;
+      columns = nextColumns;
+    }
     toolsOffset = Math.max(8, Math.floor(room/2));
     toolsPath.classList.toggle('is-pinned', pin);
     toolsPath.style.setProperty('--tools-top', toolsOffset+'px');
     toolsTravel = pin ? toolsPath.offsetHeight - toolsStage.offsetHeight : 0;
-    measureRail();
     if (pin) syncTools();
-    else showPosition(ageIndex);
+    else timeline.style.setProperty('--journey', ageIndex / (ages.length - 1));
+  }
+
+  function goToPage(index, page = 0) {
+    if (!toolsTravel) {
+      closeTools();
+      selectAge(index);
+      rail.scrollLeft = 0;
+      timeline.style.setProperty('--journey', index / (ages.length - 1));
+      return;
+    }
+    const position = index + (page ? (page + .5) / pageCount(index) : .04);
+    const top = toolsPath.getBoundingClientRect().top + scrollY - toolsOffset + position * toolsTravel / ages.length;
+    window.scrollTo({top,behavior:'instant'});
+    syncTools();
+  }
+
+  function stepPage(direction) {
+    let index = ageIndex, page = pageIndex + direction;
+    if (page < 0 && index > 0) page = pageCount(--index) - 1;
+    if (page >= pageCount(index) && index < sets.length - 1) { index++; page = 0; }
+    if (page >= 0 && page < pageCount(index)) goToPage(index, page);
   }
 
   function expandTool(card, expanded) {
@@ -360,48 +362,128 @@
   function closeTools() {
     rail.querySelectorAll('[aria-expanded=true]').forEach(card => expandTool(card, false));
   }
-  tools.addEventListener('keydown', e => {
+  rows.addEventListener('keydown', e => {
     if (e.key === 'Escape') closeTools();
     if (!e.target.matches('.tool-card') || !['ArrowRight','ArrowLeft'].includes(e.key)) return;
     e.preventDefault();
-    const next = e.key === 'ArrowRight' ? e.target.nextElementSibling : e.target.previousElementSibling;
-    if (next) next.focus();
+    const forward = e.key === 'ArrowRight';
+    const next = forward ? e.target.nextElementSibling : e.target.previousElementSibling;
+    if (!toolsTravel || currentCards.includes(next)) return next?.focus();
+    if (fade) return;
+    stepPage(forward ? 1 : -1);
+    currentCards[forward ? 0 : currentCards.length - 1].focus({preventScroll:true});
   });
-  sets.forEach(set => {
-    set.addEventListener('click', e => {
-      const card = e.target.closest('.tool-card');
-      if (!card) return;
-      const expand = card.getAttribute('aria-expanded') === 'false';
-      closeTools();
-      if (expand) {
-        const bounds = rail.getBoundingClientRect();
-        const rect = card.getBoundingClientRect();
-        if (rect.left < bounds.left - 1 || rect.right > bounds.right + 1) {
-          rail.scrollBy({left:rect.left - bounds.left,behavior:reduced.matches ? 'instant' : 'smooth'});
-        }
-        expandTool(card, true);
-      }
-    });
+  rows.addEventListener('click', e => {
+    const card = e.target.closest('.tool-card');
+    if (!card || card.inert) return;
+    const expand = card.getAttribute('aria-expanded') === 'false';
+    closeTools();
+    if (expand) {
+      if (!toolsTravel) card.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+      expandTool(card, true);
+    }
   });
-  // Laisser la main au balayage natif et à la navigation clavier.
-  const rows = tools.querySelector('.tool-sets');
-  rows.addEventListener('pointerdown', stopRail, {passive:true});
-  rows.addEventListener('focusin', stopRail);
-  rows.addEventListener('wheel', event => {
-    if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) stopRail();
+  let toolsTouch;
+  rows.addEventListener('touchstart', e => {
+    toolsTouch = toolsTravel && e.touches.length === 1 ? e.touches[0] : null;
   }, {passive:true});
-  ages.forEach((button,i) => button.addEventListener('click', () => {
-    showPosition(i);
-    if (!toolsTravel) return;
-    const top = toolsPath.getBoundingClientRect().top + scrollY - toolsOffset + (i+.06)*toolsTravel/ages.length;
-    window.scrollTo({top,behavior:'instant'});
-  }));
+  rows.addEventListener('touchcancel', () => { toolsTouch = null; });
+  rows.addEventListener('touchend', e => {
+    if (!toolsTouch || !toolsTravel) return;
+    const dx = e.changedTouches[0].clientX - toolsTouch.clientX;
+    const dy = e.changedTouches[0].clientY - toolsTouch.clientY;
+    toolsTouch = null;
+    if (Math.abs(dx) > Math.max(36, Math.abs(dy) * 1.5)) stepPage(dx < 0 ? 1 : -1);
+  }, {passive:true});
+  ages.forEach((button,i) => button.addEventListener('click', () => goToPage(i)));
   const toolsSize = new ResizeObserver(setupTools);
   toolsSize.observe(toolsStage);
   window.addEventListener('resize', setupTools, {passive:true});
   window.addEventListener('scroll', syncTools, {passive:true});
   reduced.addEventListener('change', setupTools);
   setupTools();
+
+  // La page accompagne les vidéos uniquement si elles dépassent du cadre.
+  const reviews = document.querySelector('#avis');
+  const reviewStage = reviews.querySelector('.wrap');
+  const stories = reviews.querySelector('.story-list');
+  let storyRun = 0, storyStops = [], storyTop = 0, storyFrame = 0;
+  let storyX = 0, storyTarget = 0, storyTime = 0, lastFraction = 0;
+
+  function stopStories() {
+    cancelAnimationFrame(storyFrame);
+    storyFrame = storyTime = 0;
+  }
+
+  function slideStories(time) {
+    const dt = storyTime ? Math.min(time - storyTime, 60) : 16;
+    storyTime = time;
+    storyX += (storyTarget - storyX) * (1 - Math.exp(-dt / 72));
+    if (Math.abs(storyTarget - storyX) < .5) {
+      storyX = storyTarget;
+      stopStories();
+    } else storyFrame = requestAnimationFrame(slideStories);
+    stories.scrollLeft = storyX;
+  }
+
+  function syncStories() {
+    if (!storyRun) return;
+    const distance = storyTop - reviews.getBoundingClientRect().top;
+    const fraction = Math.max(0, Math.min(1, distance / storyRun));
+    if (fraction === lastFraction) return;
+    lastFraction = fraction;
+    // Un léger ralentissement au centre de chaque témoignage, sans arrêt forcé.
+    const phase = fraction * (storyStops.length - 1);
+    const step = Math.min(Math.floor(phase), storyStops.length - 2);
+    const t = phase - step;
+    const eased = t - .65 * Math.sin(2 * Math.PI * t) / (2 * Math.PI);
+    storyTarget = storyStops[step] + eased * (storyStops[step + 1] - storyStops[step]);
+    if (!storyFrame) {
+      storyX = stories.scrollLeft;
+      storyFrame = requestAnimationFrame(slideStories);
+    }
+  }
+
+  function setupStories() {
+    stopStories();
+    const storyWidth = stories.scrollWidth - stories.clientWidth;
+    const first = stories.firstElementChild.offsetLeft;
+    storyStops = [...stories.children].map(card => {
+      const left = card.offsetLeft - first - (stories.clientWidth - card.offsetWidth) / 2;
+      return Math.max(0, Math.min(storyWidth, left));
+    });
+    const room = innerHeight - reviewStage.offsetHeight;
+    const pin = !reduced.matches && storyWidth > 1 && innerHeight >= stories.offsetHeight + 12;
+    storyRun = pin ? Math.round(storyWidth * 1.4) : 0;
+    const top = Math.min(Math.floor(room / 2), room - 8);
+    storyTop = top - parseFloat(getComputedStyle(reviews).paddingTop);
+    reviews.classList.toggle('has-run', pin);
+    reviews.style.setProperty('--video-top', top + 'px');
+    reviews.style.setProperty('--video-run', storyRun + 'px');
+    lastFraction = -1;
+    syncStories();
+  }
+  stories.addEventListener('play', event => {
+    const index = players.indexOf(event.target);
+    if (!storyRun || index < 0) return;
+    const bounds = stories.getBoundingClientRect();
+    const card = event.target.getBoundingClientRect();
+    if (card.left >= bounds.left - 1 && card.right <= bounds.right + 1) return;
+    stopStories();
+    storyTarget = storyStops[index];
+    storyX = stories.scrollLeft;
+    storyFrame = requestAnimationFrame(slideStories);
+  }, true);
+  stories.addEventListener('pointerdown', stopStories, {passive:true});
+  stories.addEventListener('focusin', stopStories);
+  stories.addEventListener('wheel', e => {
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) stopStories();
+  }, {passive:true});
+  new ResizeObserver(setupStories).observe(reviewStage);
+  window.addEventListener('resize', setupStories, {passive:true});
+  window.addEventListener('scroll', syncStories, {passive:true});
+  reduced.addEventListener('change', setupStories);
+  setupStories();
 
   const tarifs = document.querySelector('#tarifs');
   const choix = document.querySelector('#choix');
